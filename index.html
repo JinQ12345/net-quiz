@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="网络期末刷题">
+<meta name="format-detection" content="telephone=no">
+<title>计算机网络技术Ⅰ · 期末刷题</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f3f6fb;--card:#fff;--text:#151b26;--sub:#687386;--line:#e4e9f2;
+  --brand:#2563eb;--brand2:#1e40af;--cyan:#38bdf8;
+  --ok:#0f9d58;--okbg:#e9f8f0;--okline:#9fdcbd;
+  --bad:#e5484d;--badbg:#fdecec;--badline:#f3b6b8;
+  --warn:#f59e0b;--warnbg:#fff8e6;--warnline:#f5cf7a;
+  --shadow:0 6px 18px rgba(23,43,77,.07);
+}
+html[data-theme="dark"]{
+  --bg:#0e1118;--card:#171c25;--text:#e9edf5;--sub:#98a3b7;--line:#252d3b;
+  --okbg:#0f2419;--badbg:#2a1618;--okline:#2c6b49;--badline:#7a3033;
+  --warnbg:#2a2110;--warnline:#7a5c1f;
+  --shadow:0 6px 18px rgba(0,0,0,.45);
+}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+.wrap{padding:16px 14px 8px;max-width:720px;margin:0 auto}
+/* 头部 */
+.hd{background:linear-gradient(155deg,#38bdf8,#2563eb 52%,#172b72);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 24px 24px;position:relative;overflow:hidden}
+.hd::after{content:"";position:absolute;right:-40px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 68%)}
+.hd-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.hd h1{font-size:22px;font-weight:800;letter-spacing:.4px;line-height:1.35}
+.hd p{margin-top:4px;font-size:12.5px;opacity:.88}
+.tbtn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);font-size:17px;flex:0 0 auto}
+.stats{display:flex;gap:10px;margin-top:16px;position:relative;z-index:1}
+.stats div{flex:1;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;text-align:center}
+.stats b{display:block;font-size:20px;font-weight:800;line-height:1.2}
+.stats span{font-size:11px;opacity:.85}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.22);margin-top:14px;overflow:hidden;position:relative;z-index:1}
+.bar i{display:block;height:100%;background:#fff;border-radius:6px;transition:width .3s}
+/* 快捷入口 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act{background:var(--card);border-radius:16px;padding:14px;text-align:left;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:15px}
+.act small{font-weight:400;font-size:11.5px;color:var(--sub)}
+.act.primary{background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff}
+.act.primary small{color:rgba(255,255,255,.82)}
+.act:active{transform:scale(.985)}
+/* 题型快捷 */
+.sec-h{font-size:14px;color:var(--sub);font-weight:600;margin:20px 4px 8px;letter-spacing:.4px}
+.typerow{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
+.chip b{color:var(--brand);font-size:13px;margin-left:3px}
+.chip:active{transform:scale(.97)}
+/* 单元列表 */
+.units{display:flex;flex-direction:column;gap:9px}
+.unit{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);text-align:left}
+.u-badge{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#eaf0ff,#d8e4ff);color:var(--brand2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:0 0 auto}
+html[data-theme="dark"] .u-badge{background:#1e2940;color:#9db9ff}
+.u-main{flex:1;min-width:0}
+.u-title{font-size:14.5px;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u-sub{font-size:11.5px;color:var(--sub);margin-top:2px}
+.u-bar{height:4px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.u-bar i{display:block;height:100%;background:var(--brand);border-radius:4px}
+.chev{color:var(--sub);font-size:20px;flex:0 0 auto}
+/* 答题页头 */
+.q-hd{position:sticky;top:0;z-index:9;background:var(--card);display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid var(--line)}
+.q-hd .back{font-size:22px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--sub)}
+.q-prog{flex:1;text-align:center;font-size:13px;color:var(--sub)}
+.q-prog b{font-size:16px;color:var(--text)}
+.star{font-size:20px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:#c8ccd4}
+.star.on{color:#f5a524}
+.q-bar{height:3px;background:var(--line)}
+.q-bar i{display:block;height:100%;background:var(--brand);transition:width .25s}
+/* 题目 */
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:11px;padding:3px 9px;border-radius:20px;background:#eaf0ff;color:var(--brand2);font-weight:600}
+html[data-theme="dark"] .tag{background:#1d2740;color:#a9c0ff}
+.tag.ghost{background:var(--card);color:var(--sub);border:1px solid var(--line)}
+.q{font-size:17px;line-height:1.75;font-weight:600;letter-spacing:.2px;white-space:pre-wrap}
+.q .blank{display:inline-block;min-width:70px;border-bottom:1.5px solid var(--brand);margin:0 3px}
+.nowrap{white-space:nowrap}
+.multihint{font-size:12.5px;color:var(--sub);margin-top:8px}
+/* 选项 */
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;text-align:left;transition:.15s}
+.opt .lt{width:24px;height:24px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--sub);flex:0 0 auto;margin-top:1px}
+.opt .tx{flex:1;font-size:15.5px;line-height:1.55;white-space:pre-wrap}
+.opt:active{transform:scale(.99)}
+.opt.sel{border-color:var(--brand);background:#eef4ff}
+html[data-theme="dark"] .opt.sel{background:#1a2b52}
+.opt.sel .lt{background:var(--brand);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .lt{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .lt{background:var(--bad);color:#fff}
+.opt.miss{border-color:var(--warn);background:var(--warnbg)}
+.opt.miss .lt{background:var(--warn);color:#fff}
+.opt.dim{opacity:.55}
+/* 填空题输入 */
+.fills{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.fillrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.fillrow.ok{border-color:var(--ok);background:var(--okbg)}
+.fillrow.bad{border-color:var(--bad);background:var(--badbg)}
+.blank-no{font-size:12px;color:var(--sub);flex:0 0 auto;min-width:48px}
+.fillin{flex:1;min-width:0;border:0;background:transparent;font:16px/1.5 inherit;color:var(--text);outline:none;padding:2px 0}
+.fillin::placeholder{color:#b6bcc8}
+.fillin:disabled{color:var(--text);opacity:1;-webkit-text-fill-color:var(--text)}
+.mark{font-weight:800;font-size:16px}
+.fillrow.ok .mark{color:var(--ok)}
+.fillrow.bad .mark{color:var(--bad)}
+/* 解析 */
+.panel{margin-top:16px;background:var(--card);border-radius:16px;padding:14px 15px;box-shadow:var(--shadow);animation:in .2s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel h3{font-size:13px;color:var(--sub);font-weight:600;margin-bottom:6px}
+.ans{font-size:15.5px;font-weight:700;color:var(--ok);white-space:pre-wrap;line-height:1.7}
+.ans.bad{color:var(--bad)}
+.ans.text{color:var(--text);font-weight:600}
+.expl{font-size:14.5px;line-height:1.8;color:var(--text);white-space:pre-wrap}
+.self{display:flex;gap:10px;margin-top:14px}
+.self button{flex:1;padding:12px;border-radius:12px;font-weight:700;border:1.5px solid var(--line);background:var(--card)}
+.self button.ok{border-color:var(--ok);color:var(--ok)}
+.self button.no{border-color:var(--bad);color:var(--bad)}
+/* 底部操作 */
+.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.bottom button{flex:1;padding:12px 8px;border-radius:13px;font-weight:700;font-size:14.5px;background:var(--bg);color:var(--text)}
+.bottom button.primary{background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff}
+.bottom button:disabled{opacity:.45}
+.bottom button.wide{flex:1.6}
+/* 答题卡 */
+.mask{position:fixed;inset:0;background:rgba(10,14,22,.45);z-index:30;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:20px 20px 0 0;z-index:31;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:76vh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(30px)}to{transform:none}}
+.sheet-hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;margin-bottom:12px}
+.sheet-hd span{font-size:12px;color:var(--sub);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.gi{aspect-ratio:1/1;border-radius:11px;background:var(--bg);border:1.5px solid transparent;font-weight:700;font-size:14px;color:var(--sub)}
+.gi.right{background:var(--okbg);color:var(--ok);border-color:var(--okline)}
+.gi.wrong{background:var(--badbg);color:var(--bad);border-color:var(--badline)}
+.gi.cur{border-color:var(--brand);color:var(--brand);background:var(--card)}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--sub);margin:12px 2px 14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+/* 结果 */
+.res{padding:24px 16px;text-align:center}
+.ring{width:150px;height:150px;border-radius:50%;margin:8px auto 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:conic-gradient(var(--brand) var(--p),var(--line) 0);position:relative}
+.ring::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--bg)}
+.ring b,.ring span{position:relative;z-index:1}
+.ring b{font-size:34px;font-weight:800;line-height:1}
+.ring span{font-size:12px;color:var(--sub);margin-top:4px}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.res-grid div{background:var(--card);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.res-grid b{display:block;font-size:20px}
+.res-grid span{font-size:11.5px;color:var(--sub)}
+.res-acts{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.res-acts button{padding:14px;border-radius:14px;font-weight:700;background:var(--card);box-shadow:var(--shadow)}
+.res-acts button.primary{background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff}
+/* 列表页 */
+.li{display:flex;gap:10px;background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:9px;box-shadow:var(--shadow);text-align:left;width:100%}
+.li .no{font-weight:800;color:var(--sub);font-size:13px;min-width:22px}
+.li .txt{flex:1;font-size:14px;line-height:1.5;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.li .rt{font-size:11px;color:var(--ok);font-weight:700}
+.li .rw{font-size:11px;color:var(--bad);font-weight:700}
+.empty{text-align:center;color:var(--sub);padding:60px 20px;font-size:14px}
+.foot{text-align:center;color:var(--sub);font-size:11.5px;line-height:1.9;padding:26px 10px 10px;opacity:.85}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:rgba(17,24,39,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:20px;z-index:99;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:360px){.hd h1{font-size:20px}.q{font-size:16px}.opt .tx{font-size:15px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+
+<script>window.DATA={"total":152,"units":[{"title":"第 1 章　概述与体系结构","sections":[{"type":"single","name":"单选题","items":[{"id":"DX-01","type":"single","topic":"计算机网络的定义与组成","expl":"协议约定通信的数据格式、含义和交互规则。","q":"多台独立计算机互连后，能按约定规则交换数据。这里的“约定规则”指什么？","options":["网络协议","网络接口","传输介质","网络拓扑"],"answer":"A","chapter":1,"sec":"单选题"},{"id":"DX-02","type":"single","topic":"计算机网络的定义与组成","expl":"多台终端共同使用服务器上的文件资源。","q":"服务器上的文件供多台终端经网络读取，主要体现哪项网络功能？","options":["资源共享","路由选择","差错控制","信道复用"],"answer":"A","chapter":1,"sec":"单选题"},{"id":"DX-03","type":"single","topic":"三种交换方式","expl":"电路交换经历建立、通信、释放，通信期间保留分配资源。","q":"哪种交换方式在通信前建立通路，并在通信期间保留所分配资源？","options":["数据报分组交换","存储转发交换","报文交换","电路交换"],"answer":"D","chapter":1,"sec":"单选题"},{"id":"DX-04","type":"single","topic":"三种交换方式","expl":"分组交换以分组为转发单位，可逐个存储转发。","q":"路由器收到一个分组即可转发，不必等待整个应用报文到齐。这体现哪种方式？","options":["固定时隙复用","整报文交换","电路交换","分组交换"],"answer":"D","chapter":1,"sec":"单选题"},{"id":"DX-05","type":"single","topic":"速率、带宽与吞吐量","expl":"吞吐量反映单位时间实际通过的数据量。","q":"一条100 Mb/s链路实测每秒传过60 Mb数据，60 Mb/s反映哪个指标？","options":["信号传播速度","频率带宽","标称速率","实际吞吐量"],"answer":"D","chapter":1,"sec":"单选题"},{"id":"DX-06","type":"single","topic":"速率、带宽与吞吐量","expl":"持续吞吐量受最慢链路限制。","q":"两段串联链路速率分别为100和20 Mb/s，忽略其他限制，持续吞吐量最多为多少？","options":["120 Mb/s","20 Mb/s","60 Mb/s","100 Mb/s"],"answer":"B","chapter":1,"sec":"单选题"},{"id":"DX-07","type":"single","topic":"时延的四种构成","expl":"发送时延等于分组比特数除以发送速率。","q":"分组长度不变，链路速率提高一倍，哪项时延会减半？","options":["发送时延","传播时延","固定的排队时延","固定的处理时延"],"answer":"A","chapter":1,"sec":"单选题"},{"id":"DX-08","type":"single","topic":"时延的四种构成","expl":"等待接口发送机会属于排队。","q":"分组已选好出接口，但要等前面的分组发送完，增加的是哪项时延？","options":["传播时延","发送时延","处理时延","排队时延"],"answer":"D","chapter":1,"sec":"单选题"},{"id":"DX-09","type":"single","topic":"分层思想与 OSI 七层模型","expl":"链路层以帧为单位处理相邻结点间传输。","q":"OSI模型中，哪一层负责相邻结点之间的帧传送？","options":["物理层","数据链路层","网络层","传输层"],"answer":"B","chapter":1,"sec":"单选题"},{"id":"DX-10","type":"single","topic":"分层思想与 OSI 七层模型","expl":"网络层处理跨网络寻址和分组转发。","q":"OSI模型中，跨多个网络选择路径和转发分组主要由哪层负责？","options":["网络层","数据链路层","传输层","会话层"],"answer":"A","chapter":1,"sec":"单选题"},{"id":"DX-11","type":"single","topic":"TCP/IP 体系结构","expl":"IP在网际层提供寻址和转发。","q":"按TCP/IP四层体系结构，IP属于哪层？","options":["网际层","网络接口层","应用层","传输层"],"answer":"A","chapter":1,"sec":"单选题"},{"id":"DX-12","type":"single","topic":"TCP/IP 体系结构","expl":"发送端应用数据向下依次由传输层和网际层封装。","q":"HTTP数据经TCP和IP发送时，哪种封装顺序正确？","options":["TCP数据先封装进HTTP，再封装进IP","IP数据先封装进HTTP，再封装进TCP","HTTP数据封装进IP，再封装进TCP","HTTP数据封装进TCP报文段，再封装进IP数据报"],"answer":"D","chapter":1,"sec":"单选题"}]},{"type":"multi","name":"多选题","items":[{"id":"MX-06","type":"multi","topic":"三种交换方式","expl":"两者均可存储转发；分组拆分后可流水传送，但有分组首部开销，且不能据此保证无丢失。","q":"比较报文交换与分组交换，下列解释正确的有（ ）。","options":["报文交换结点需接收完整报文后再转发该报文","分组交换可使不同分组在多段链路上流水传送","分组交换天然保证每个分组都不会丢失","分组交换需要考虑分组首部等额外开销"],"answer":"ABD","chapter":1,"sec":"多选题"},{"id":"MX-09","type":"multi","topic":"时延的四种构成","expl":"发送时延由分组长度除以链路速率得出，传播时延由距离除以传播速度得出。总时延还有其他成分，吞吐量则取决于路径瓶颈。","q":"一条点到点链路的长度不变，升级前后介质传播速度相同。发送同样长度的分组，把链路速率从10 Mb/s提高到100 Mb/s。哪些判断成立？","options":["若该链路是串联路径中唯一的瓶颈，升级有可能提高路径吞吐量","发送时延变为原来的十分之一","传播时延保持不变","端到端总时延一定变为原来的十分之一"],"answer":"ABC","chapter":1,"sec":"多选题"},{"id":"MX-10","type":"multi","topic":"分层思想与 OSI 七层模型","expl":"协议面向同层对等实体，服务面向相邻上下层。发送端逐层封装，接收端逐层解封装。","q":"关于分层体系中的协议、服务与封装，哪些判断正确？","options":["下层可通过接口向上层提供服务","接收端应先解释应用层内容，再从以太网帧中取出IP分组","发送端网络层可以把传输层报文段作为分组载荷","对等实体之间按本层协议交换信息"],"answer":"ACD","chapter":1,"sec":"多选题"}]},{"type":"fill","name":"填空题","items":[{"id":"TK-01","type":"fill","topic":"速率、带宽与吞吐量","expl":"串联传输要经过全部链路，持续通过的数据量不能超过最慢链路能承载的速率，故上限是min(100,20,50)=20 Mb/s。","q":"三条串联链路速率分别为100、20、50 Mb/s。无其他流量并忽略协议开销，端到端吞吐量最多为________ Mb/s。","options":[],"answer":"20","chapter":1,"sec":"填空题"}]},{"type":"short","name":"简答题","items":[{"id":"JD-01","type":"short","topic":"计算机网络的定义与组成","expl":"通信关注数据交换，共享关注多个使用者共同访问资源。接受其他符合这两项功能的例子。","q":"简述计算机网络的两项基本功能，并各举一个日常例子。","options":[],"answer":"数据通信（1分），例如经网络发送文件或消息（1分）。资源共享（1分），例如多台主机使用同一打印机（1分）。","chapter":1,"sec":"简答题"},{"id":"JD-02","type":"short","topic":"分层思想与 OSI 七层模型","expl":"按各层处理的对象和服务范围区分即可。","q":"分别说明物理层、数据链路层、网络层和传输层的一项基本职责。","options":[],"answer":"物理层传输比特流（1分）。数据链路层完成相邻结点的帧传送（1分）。网络层进行跨网络寻址与转发（1分）。传输层为端系统应用提供传输服务（1分）。","chapter":1,"sec":"简答题"}]}]},{"title":"第 2 章　物理层","sections":[{"type":"single","name":"单选题","items":[{"id":"DX-13","type":"single","topic":"物理层的任务与基本概念","expl":"电气特性描述电平、电压等参数。","q":"接口规范规定各引脚的电平范围，这属于哪项特性？","options":["电气特性","功能特性","机械特性","规程特性"],"answer":"A","chapter":2,"sec":"单选题"},{"id":"DX-14","type":"single","topic":"物理层的任务与基本概念","expl":"规程特性规定信号操作顺序和时间关系。","q":"接口规范规定请求与响应信号的先后时序，这属于哪项特性？","options":["功能特性","电气特性","机械特性","规程特性"],"answer":"D","chapter":2,"sec":"单选题"},{"id":"DX-15","type":"single","topic":"传输介质总览","expl":"导向性介质引导信号沿实体介质传播。","q":"下列哪组全部属于导向性传输介质？","options":["双绞线、同轴电缆、光纤","双绞线、微波、光纤","无线电、微波、红外","同轴电缆、红外、光纤"],"answer":"A","chapter":2,"sec":"单选题"},{"id":"DX-16","type":"single","topic":"传输介质总览","expl":"介质需要满足物理距离、环境和速率等条件。","q":"为链路选择介质时，以下哪项做法合理？","options":["仅按采用TCP还是UDP选择","仅按两端IP地址类别选择","仅按网口标称速率选择","结合距离、速率和抗干扰要求选择"],"answer":"D","chapter":2,"sec":"单选题"},{"id":"DX-17","type":"single","topic":"双绞线","expl":"绞合有利于抑制电磁干扰和串扰。","q":"双绞线绞合的主要作用是什么？","options":["延长每个比特的持续时间","减小干扰与线对串扰","给信号自动增加校验位","提高信号的传播速度"],"answer":"B","chapter":2,"sec":"单选题"},{"id":"DX-18","type":"single","topic":"双绞线","expl":"不能把超五类和六类简单对应为百兆和千兆。","q":"关于超五类和六类双绞线，哪项认识合理？","options":["超五类只能用于100BASE-TX","六类只能用于1000BASE-T","满足布线条件时，两者均可支持1000BASE-T","线缆类别只决定IP地址范围"],"answer":"C","chapter":2,"sec":"单选题"},{"id":"DX-19","type":"single","topic":"同轴电缆与光纤","expl":"包围内导体的外导体形成屏蔽结构。","q":"同轴电缆哪部分主要提供屏蔽作用？","options":["内导体","外导体","外护套标记","内外导体间绝缘层"],"answer":"B","chapter":2,"sec":"单选题"},{"id":"DX-20","type":"single","topic":"同轴电缆与光纤","expl":"单模通常更适合长距离，仍需核对模块和链路预算。","q":"长距离骨干链路在单模和多模光纤之间选型，通常优先考虑哪项？","options":["多模光纤，模式越多传输距离必然越远","多模光纤，因为不需要匹配光模块","单模光纤，因为只能用于低速链路","单模光纤，模间色散影响较小"],"answer":"D","chapter":2,"sec":"单选题"},{"id":"DX-21","type":"single","topic":"无线传输与 WiFi 基础","expl":"CSMA/CA通过侦听、退避等措施降低碰撞。","q":"802.11无线局域网主要采用什么机制协调共享信道访问？","options":["CSMA/CD","固定时分分配","CSMA/CA","令牌传递"],"answer":"C","chapter":2,"sec":"单选题"},{"id":"DX-22","type":"single","topic":"无线传输与 WiFi 基础","expl":"无线争用不能靠改广播或发送ARP解决。","q":"无线发送站发现信道忙，通常怎样处理？","options":["把单播改成广播后立即发送","暂缓发送并按接入规则等待退避","先发ARP后立即发送数据","继续发送并靠冲突检测中止"],"answer":"B","chapter":2,"sec":"单选题"},{"id":"DX-23","type":"single","topic":"编码方式","expl":"位中跳变提供同步，数据由位开始处有无跳变区分。","q":"差分曼彻斯特编码每比特中间的跳变主要用于什么？","options":["固定表示比特1","标识帧尾","同步时钟","固定表示比特0"],"answer":"C","chapter":2,"sec":"单选题"},{"id":"DX-24","type":"single","topic":"编码方式","expl":"NRZ连续相同比特可能保持相同电平。","q":"NRZ电平编码发送长串相同比特时，接收端同步可能更困难，原因是什么？","options":["信号可能长时间缺少跳变","每个比特中间均有跳变","每个比特都被补一个校验位","信号必须每半个比特归零"],"answer":"A","chapter":2,"sec":"单选题"},{"id":"DX-25","type":"single","topic":"信道容量：奈奎斯特与香农","expl":"W是带宽，V是每个码元的离散状态数。","q":"奈奎斯特公式2W log₂V中的V表示什么？","options":["码元可取的离散状态数","信号传播速度","每秒分组数","信噪比"],"answer":"A","chapter":2,"sec":"单选题"},{"id":"DX-26","type":"single","topic":"信道容量：奈奎斯特与香农","expl":"香农容量为W log₂(1＋S/N)。","q":"香农公式计算信道容量时需要哪组主要参数？","options":["发送窗口和接收窗口","带宽和信噪比","传播距离和分组长度","码元状态数和MAC长度"],"answer":"B","chapter":2,"sec":"单选题"},{"id":"DX-27","type":"single","topic":"以太网物理层演进","expl":"升级到1000BASE-T需检查四对线的端接质量。","q":"关于100BASE-TX和1000BASE-T布线，哪项正确？","options":["两者都只使用两对线","前者使用两对线，后者使用四对线","前者使用四对线，后者使用两对线","两者都只使用一对线"],"answer":"B","chapter":2,"sec":"单选题"},{"id":"DX-28","type":"single","topic":"以太网物理层演进","expl":"10BASE-T使用曼彻斯特，不能推及所有以太网标准。","q":"经典10BASE-T使用哪种编码？","options":["差分曼彻斯特编码","NRZ电平编码","曼彻斯特编码","4B/5B与MLT-3组合"],"answer":"C","chapter":2,"sec":"单选题"},{"id":"DX-29","type":"single","topic":"中继器与集线器","expl":"中继器工作在物理层。","q":"中继器主要完成哪项操作？","options":["按目的IP查路由表","再生并转发信号","按目的MAC查转发表","按目的端口分用"],"answer":"B","chapter":2,"sec":"单选题"},{"id":"DX-30","type":"single","topic":"中继器与集线器","expl":"传统集线器重复信号，主机共享介质与冲突域。","q":"多台主机接传统以太网集线器时，哪项正确？","options":["所有端口必须属于不同VLAN","每个端口都按MAC定向转发","共享同一个冲突域","每个端口形成独立广播域"],"answer":"C","chapter":2,"sec":"单选题"}]},{"type":"multi","name":"多选题","items":[{"id":"MX-01","type":"multi","topic":"传输介质总览","expl":"光纤引导光信号传播且抗电磁干扰；单模光纤通常更适合长距离骨干；1000BASE-T使用四对双绞线。介质选型还需考虑距离、成本和环境，因此B、D不成立。","q":"为园区选择传输介质并检查千兆以太网布线，下列判断合理的有（ ）。","options":["光纤属于导向性介质，适合电磁干扰较强的环境","在其他条件相同时，多模光纤通常比单模光纤更适合长距离骨干传输","1000BASE-T链路应使用四对双绞线工作","选择传输介质时只需比较标称速率，无需考虑距离"],"answer":"AC","chapter":2,"sec":"多选题"},{"id":"MX-04","type":"multi","topic":"信道容量：奈奎斯特与香农","expl":"差分曼彻斯特编码位中跳变提供同步；奈奎斯特公式为2W·log₂V，V不变时极限数据率与W成正比。NRZ连续相同比特可能无跳变，V增大则log₂V增大，所以C、D错误。","q":"分析数字信号传输时，下列对编码和理想信道容量的解释正确的有（ ）。","options":["差分曼彻斯特编码每比特中间的跳变可用于同步","在无噪声理想信道中，码元离散状态数不变时，带宽加倍使奈奎斯特极限数据率加倍","不归零编码连续发送相同比特时，必然在每比特中间跳变","在带宽固定的无噪声理想信道中，增加码元离散状态数必然使极限数据率降低"],"answer":"AB","chapter":2,"sec":"多选题"},{"id":"MX-11","type":"multi","topic":"无线传输与 WiFi 基础","expl":"隐藏站可能彼此听不见，发送前的本地侦听不能保证接收端无碰撞。CA可辅助预约，CD依靠发送时检测冲突，两者均有退避机制。","q":"比较802.11的CSMA/CA与传统半双工以太网的CSMA/CD，哪些说法正确？","options":["两者都可以用退避来降低再次争用的概率","隐藏终端说明发送站侦听到空闲就能保证接收端无碰撞","CSMA/CD依靠发送期间的冲突检测","采用RTS/CTS可以缓解某些隐藏终端引起的碰撞"],"answer":"ACD","chapter":2,"sec":"多选题"}]},{"type":"fill","name":"填空题","items":[{"id":"TK-05","type":"fill","topic":"编码方式","expl":"位中跳变保证每个比特都有可用于同步的边沿。","q":"采用曼彻斯特编码时，每个比特的________必有一次电平跳变，可供接收端同步。","options":[],"answer":"中间","accept":["中间","位中","中间（或位中）"],"chapter":2,"sec":"填空题"},{"id":"TK-06","type":"fill","topic":"信道容量：奈奎斯特与香农","expl":"按2W log₂V计算。W为4000 Hz，V为2，结果为8000 bit/s。","q":"理想无噪声带限信道的带宽是4 kHz，每个码元只有两种离散状态。按奈奎斯特公式，极限数据率为________ kb/s。","options":[],"answer":"8","chapter":2,"sec":"填空题"}]},{"type":"short","name":"简答题","items":[{"id":"JD-03","type":"short","topic":"传输介质总览","expl":"结合给定的两个约束作选型，再核对设备兼容性即可，不要求光功率计算。","q":"楼间有线链路距离1.5 km，附近电磁干扰较强，两端可配光模块。请推荐介质并从距离、抗干扰两方面说明理由，再给出一项安装前核对。","options":[],"answer":"建议单模光纤（1分），适合较远距离（1分），抗电磁干扰（1分），核对两端模块速率、波长或与光纤类型匹配等一项（1分）。","chapter":2,"sec":"简答题"}]},{"type":"case","name":"综合题","items":[{"id":"ZH-09","type":"case","topic":"同轴电缆与光纤","expl":"介质选择与两端设备适配都要满足。背景给出了选型依据，但不能由此推定任意模块即插即用。","q":"【背景与目标】某单位要连接相距1.5 km的两栋楼，已有可敷设光纤的管道，附近电气设备干扰较强。两端交换机允许更换匹配的光模块，预算可以满足常规光纤部署。\n【AI建议】“优先采用单模光纤。选好光纤后，无论两端光模块是什么型号，插上就能正常通信。”\n【作答任务】分别评价介质选型和模块兼容性这两部分意见（4分），结合距离与干扰条件给出两个选型理由（4分），写出一项安装前检查和一项安装后验证（4分）。不要求计算光功率预算。","options":[],"answer":"单模光纤推荐合理（2分），但不能假定任意模块都兼容（2分）。单模通常适合较长距离（2分），光纤抗电磁干扰（2分）。安装前核对两端模块速率、波长与光纤类型等匹配条件，答出一项有效核查（2分）。安装后检查链路和两楼终端互通，答出有效验证（2分）。合计12分。","chapter":2,"sec":"综合题"}]}]},{"title":"第 3 章　数据链路层","sections":[{"type":"single","name":"单选题","items":[{"id":"DX-31","type":"single","topic":"数据链路层的功能","expl":"帧是数据链路层的传输单位。","q":"链路层将网络层的数据加上本层控制信息，形成什么单位？","options":["数据报","帧","码元","报文段"],"answer":"B","chapter":3,"sec":"单选题"},{"id":"DX-32","type":"single","topic":"数据链路层的功能","expl":"链路层范围是一跳，传输层流量控制是端到端。","q":"链路层流量控制主要协调哪两个对象？","options":["互联网上任意两个应用","同一主机的两个进程","所有自治系统","本链路上的相邻结点"],"answer":"D","chapter":3,"sec":"单选题"},{"id":"DX-33","type":"single","topic":"差错检测与 CRC","expl":"CRC检出差错不等于定位和纠正差错。","q":"CRC校验余数非零时，正确结论是哪项？","options":["一定只有一个比特错误","原数据已自动纠正","检测到了差错","所有出错位置已确定"],"answer":"C","chapter":3,"sec":"单选题"},{"id":"DX-34","type":"single","topic":"差错检测与 CRC","expl":"零余数只表示本次校验通过。","q":"CRC校验余数为0时，正确结论是哪项？","options":["本次未检出差错，但可能漏检","证明接收方已经执行重传","证明应用含义完全正确","证明链路从未出现任何差错"],"answer":"A","chapter":3,"sec":"单选题"},{"id":"DX-35","type":"single","topic":"滑动窗口与可靠传输：停等/GBN/SR","expl":"超时重传处理确认或数据丢失。","q":"基本停止等待ARQ发出一帧后，确认未收到且计时器超时，应怎样做？","options":["跳过该帧发送下一帧","重传该帧","直接把窗口增大到最大","等待接收方重发数据"],"answer":"B","chapter":3,"sec":"单选题"},{"id":"DX-36","type":"single","topic":"滑动窗口与可靠传输：停等/GBN/SR","expl":"SR可缓存窗口内越序帧，基本GBN接收规则不同。","q":"基本GBN接收方只接受按序帧。期待1号却先收到2号时，通常怎样做？","options":["直接向上交付2号","丢弃2号帧，继续等待1号","缓存并单独确认2号","将2号改编号为1号"],"answer":"B","chapter":3,"sec":"单选题"},{"id":"DX-37","type":"single","topic":"点对点协议 PPP","expl":"LCP管理链路，NCP配置网络层协议。","q":"PPP的LCP主要负责什么？","options":["配置网络层协议参数","链路建立和管理","交换路由信息","解析IP对应MAC"],"answer":"B","chapter":3,"sec":"单选题"},{"id":"DX-38","type":"single","topic":"点对点协议 PPP","expl":"PPP检错后可丢弃坏帧，其基本机制不提供逐帧可靠交付。","q":"PPP的基本数据传输机制具有什么特点？","options":["负责端到端TCP重传","可检错，但不靠逐帧确认重传保证可靠交付","根据目的IP为每帧选择多跳路由","每帧必须确认后才允许发下一帧"],"answer":"B","chapter":3,"sec":"单选题"},{"id":"DX-39","type":"single","topic":"MAC 地址与帧格式","expl":"EtherType可区分IPv4、ARP等载荷协议。","q":"以太网帧中，哪项字段用于标识要交付给哪个上层协议？","options":["EtherType类型字段","目的MAC字段","源MAC字段","FCS字段"],"answer":"A","chapter":3,"sec":"单选题"},{"id":"DX-40","type":"single","topic":"MAC 地址与帧格式","expl":"全1目的MAC表示以太网广播。","q":"以太网帧目的MAC为FF:FF:FF:FF:FF:FF，表示什么？","options":["IP组播","本广播域的二层广播","只交付给网关的单播","仅供交换机管理的控制帧"],"answer":"B","chapter":3,"sec":"单选题"},{"id":"DX-41","type":"single","topic":"CSMA/CD 与冲突域","expl":"退避用于缓解站点重复争用。","q":"经典半双工以太网发生冲突后为什么要随机退避？","options":["保证下一次只能由同一站发送","降低多个站点再次同时重传的概率","等待DNS重新解析","等待接收方发出CTS"],"answer":"B","chapter":3,"sec":"单选题"},{"id":"DX-42","type":"single","topic":"CSMA/CD 与冲突域","expl":"全双工点到点链路不采用CSMA/CD争用。","q":"交换机端口与终端已协商全双工，是否需要CSMA/CD竞争链路？","options":["需要，仅接收方向进行冲突检测","需要，因为所有以太网都共享介质","不需要，点到点链路可同时双向传输","需要，只要两端处于同一子网"],"answer":"C","chapter":3,"sec":"单选题"},{"id":"DX-43","type":"single","topic":"交换机工作原理","expl":"源MAC和入端口说明发送者所在方向。","q":"交换机建立MAC表时使用哪组信息？","options":["源IP与目的端口","目的MAC与入端口","源MAC与入端口","目的IP与出端口"],"answer":"C","chapter":3,"sec":"单选题"},{"id":"DX-44","type":"single","topic":"交换机工作原理","expl":"未知目的单播通常在同VLAN范围泛洪。","q":"交换机查不到某单播目的MAC时，通常怎样处理？","options":["向默认网关发送ARP代查","直接认定目的主机不存在","向同VLAN其他转发端口泛洪","向所有VLAN全部端口泛洪"],"answer":"C","chapter":3,"sec":"单选题"},{"id":"DX-45","type":"single","topic":"VLAN 虚拟局域网","expl":"VLAN实现逻辑二层分组。","q":"VLAN划分主要改变哪种范围？","options":["IP地址长度","二层广播域","介质传播距离","TCP序号长度"],"answer":"B","chapter":3,"sec":"单选题"},{"id":"DX-46","type":"single","topic":"VLAN 虚拟局域网","expl":"Trunk承载多个VLAN，跨VLAN跨子网仍需网关转发。","q":"两个不同VLAN和不同子网要互通，哪项条件必要？","options":["仅允许两个VLAN通过Trunk","仅把接入口设为全双工","仅将两端MAC写进交换机表","提供正确配置的三层转发"],"answer":"D","chapter":3,"sec":"单选题"}]},{"type":"multi","name":"多选题","items":[{"id":"MX-02","type":"multi","topic":"数据链路层的功能","expl":"链路层作用于相邻结点；PPP以LCP管理链路，以NCP配置网络层协议；PPP不提供逐帧确认重传的可靠交付。","q":"比较数据链路层服务与PPP，下列解释正确的有（ ）。","options":["链路层流量控制作用于相邻结点之间","PPP的LCP负责链路建立等管理工作","PPP通过逐帧确认保证所有帧可靠交付","PPP中的NCP可用于网络层协议的配置"],"answer":"ABD","chapter":3,"sec":"多选题"},{"id":"MX-05","type":"multi","topic":"差错检测与 CRC","expl":"零余数表示未检出差错，某些差错仍可能漏检；CRC检验不会自动定位并纠正所有差错。","q":"接收方按约定生成多项式对收到的码字执行CRC校验，余数为0。下列结论合理的有（ ）。","options":["此次校验未检测到差错","不能据此证明传输过程中绝无比特错误","CRC已经自动纠正全部错误比特","该结果足以保证应用层数据含义正确"],"answer":"AB","chapter":3,"sec":"多选题"},{"id":"MX-08","type":"multi","topic":"VLAN 虚拟局域网","expl":"Trunk可承载多个VLAN，同一VLAN可跨交换机延伸；跨VLAN通信仍需三层转发。","q":"两台二层交换机之间使用Trunk承载VLAN 10和VLAN 20，相关端口与链路均正常。下列判断正确的有（ ）。","options":["配置正确时，同一VLAN可以跨两台交换机通信","Trunk会自动合并VLAN 10与VLAN 20的广播域","只要允许两个VLAN通过Trunk，就必然实现两个VLAN之间的IP通信","802.1Q标签可用于区分Trunk上帧所属的VLAN"],"answer":"AD","chapter":3,"sec":"多选题"},{"id":"MX-12","type":"multi","topic":"滑动窗口与可靠传输：停等/GBN/SR","expl":"GBN的基本接收规则只接受按序帧。SR可在窗口内缓存越序帧并分别确认，因此已确认的3、4号无需随2号一起重传。","q":"发送方按顺序发送编号为0到4的帧，2号帧丢失。假设后续帧落在SR接收窗口内，确认和重传均可正常完成。比较基本GBN与SR，哪些判断正确？","options":["GBN可以允许多个帧尚未确认","在3、4号帧都已正确收到并确认的情况下，SR可只重传2号帧","SR可以缓存先到达的3、4号帧","GBN接收方可缓存3、4号帧并分别确认，等待2号补齐"],"answer":"ABC","chapter":3,"sec":"多选题"},{"id":"MX-13","type":"multi","topic":"交换机工作原理","expl":"地址学习依据源MAC和入端口，转发依据目的MAC。EtherType表示承载协议，未知目的单播通常仅在所属VLAN范围内泛洪。","q":"一个普通二层交换机收到同一VLAN内的以太网单播帧。哪些字段及行为的对应关系正确？","options":["帧的EtherType决定交换机应当学习哪个源端口","目的MAC可用于查询转发端口","源MAC与入端口可用于地址学习","若目的MAC未命中，普通交换机可向同一VLAN中其他转发端口泛洪"],"answer":"BCD","chapter":3,"sec":"多选题"}]},{"type":"fill","name":"填空题","items":[{"id":"TK-07","type":"fill","topic":"差错检测与 CRC","expl":"补0个数等于生成多项式的最高次数，也就是余数字段的位数。","q":"按通常的CRC计算方法，生成多项式的最高次数为4。将待校验数据做模2除法之前，应在数据末尾补________个0。","options":[],"answer":"4","chapter":3,"sec":"填空题"}]},{"type":"short","name":"简答题","items":[{"id":"JD-04","type":"short","topic":"交换机工作原理","expl":"区分物理信号重复与链路层查表转发即可。","q":"分别说明集线器和二层交换机收到信号或帧后的基本处理，并写出交换机学习和转发分别使用哪种MAC地址。","options":[],"answer":"集线器向其他端口重复信号（1分）。交换机可按MAC表选择出口（1分）。用源MAC及入端口学习（1分），用目的MAC查询转发（1分）。","chapter":3,"sec":"简答题"},{"id":"JD-05","type":"short","topic":"差错检测与 CRC","expl":"零余数是一次检验的结果，其能力有边界。","q":"CRC主要有什么作用？收到的码字CRC校验余数为0说明什么？是否能据此保证传输绝对无误或纠正全部错误？","options":[],"answer":"用于差错检测（1分）。余数为0表示此次未检出差错（1分）。仍可能漏检，不能保证绝对无误（1分）。CRC不提供纠正全部错误的保证（1分）。","chapter":3,"sec":"简答题"},{"id":"JD-06","type":"short","topic":"VLAN 虚拟局域网","expl":"分别回答逻辑划分、二层承载和三层互通三个问题。","q":"VLAN有什么基本作用？Trunk能做什么？两个不同VLAN、不同IP子网的主机互通通常还需要什么？","options":[],"answer":"隔离广播域（1分），便于逻辑分组或管理（1分）。Trunk在同一互联链路承载多个VLAN（1分）。互通需要三层转发及相应配置（1分）。","chapter":3,"sec":"简答题"}]},{"type":"case","name":"综合题","items":[{"id":"ZH-03","type":"case","topic":"VLAN 虚拟局域网","expl":"题设只要求二层分组，按端口划VLAN即可表达方案。跨VLAN不通本身不足以证明广播隔离，应结合VLAN状态或广播观察。","q":"【背景与目标】同一楼内的办公室电脑和实训室电脑接在一台支持VLAN的交换机上。办公室接1至10口，实训室接11至20口。要求同组电脑互通，两组的二层广播互相隔离。\n【已知条件】管理员指定办公室为VLAN 10、实训室为VLAN 20。每组主机已配置在各自相同的IP子网内，地址不重复。本任务不要求两组跨VLAN通信，也不涉及交换机间Trunk。\n【作答任务】写一段给AI的配置需求，说明端口与VLAN的对应关系及目标（4分），要求交付的配置表和步骤（4分），提出两项验收及判断标准（4分）。无需写设备命令。","options":[],"answer":"明确办公室1至10口属于VLAN 10、实训室11至20口属于VLAN 20（2分），说明组内互通及广播隔离目标（2分）。要求给出VLAN与Access端口对应表（2分），给出创建VLAN、设置接入口和核对结果的步骤（2分）。分别抽测两组内的连通性（2分），观察或抓包确认一组广播不转发到另一VLAN（2分）。合计12分。","chapter":3,"sec":"综合题"}]}]},{"title":"第 4 章　网络层","sections":[{"type":"single","name":"单选题","items":[{"id":"DX-47","type":"single","topic":"虚电路与数据报","expl":"IP提供无连接尽最大努力服务。","q":"IP数据报服务的哪项描述正确？","options":["网络层对丢失报文都自动重传","网络层保证每个数据报按序到达","报文独立转发，发送前不建网络层连接","先建虚电路再发每个数据报"],"answer":"C","chapter":4,"sec":"单选题"},{"id":"DX-48","type":"single","topic":"虚电路与数据报","expl":"数据报独立转发，不保证按序到达。","q":"相同源和目的的两个IP数据报到达次序颠倒，哪项解释合理？","options":["它们可能走不同路径或经历不同排队","只能由网卡MAC重复导致","IP已按TCP序号重排","它们必定具有相同的发送时延"],"answer":"A","chapter":4,"sec":"单选题"},{"id":"DX-49","type":"single","topic":"IPv4 地址与分类编址","expl":"172.16.0.0/12覆盖172.16至172.31。","q":"下面哪个IPv4地址属于私有范围？","options":["172.32.1.1","192.169.1.1","172.20.1.1","11.0.0.1"],"answer":"C","chapter":4,"sec":"单选题"},{"id":"DX-50","type":"single","topic":"IPv4 地址与分类编址","expl":"主机位全1表示子网广播地址。","q":"192.168.1.0/24普通子网中的192.168.1.255是什么？","options":["该子网网络地址","普通可用主机地址","该子网广播地址","默认路由"],"answer":"C","chapter":4,"sec":"单选题"},{"id":"DX-51","type":"single","topic":"子网划分与 CIDR","expl":"6位主机位形成64个地址，扣除网络和广播两个。","q":"普通IPv4 /26子网有多少个可用主机及网关地址？","options":["30","64","126","62"],"answer":"D","chapter":4,"sec":"单选题"},{"id":"DX-52","type":"single","topic":"子网划分与 CIDR","expl":"/24前三字节为网络部分，末字节清零得到网络地址。","q":"192.168.10.130/24所属网络的网络地址是哪项？","options":["192.168.10.130","192.168.10.128","192.168.0.0","192.168.10.0"],"answer":"D","chapter":4,"sec":"单选题"},{"id":"DX-53","type":"single","topic":"ARP 地址解析协议","expl":"ARP请求通过本地广播寻找目标。","q":"ARP请求通常使用哪种目的MAC？","options":["DNS服务器MAC","源主机自身MAC","FF:FF:FF:FF:FF:FF","已知远端服务器MAC"],"answer":"C","chapter":4,"sec":"单选题"},{"id":"DX-54","type":"single","topic":"ARP 地址解析协议","expl":"当前链路的交付对象是本地下一跳。","q":"主机经本地网关发往远端网络，ARP缓存为空时应查谁的MAC？","options":["本地下一跳网关","任意DNS服务器","远端路由器最后一个接口","远端服务器"],"answer":"A","chapter":4,"sec":"单选题"},{"id":"DX-55","type":"single","topic":"IP 数据报格式与分片","expl":"正常转发每经过一跳TTL递减1。","q":"TTL为64的IPv4数据报经一台路由器正常转发后通常变为多少？","options":["65","64","63","0"],"answer":"C","chapter":4,"sec":"单选题"},{"id":"DX-56","type":"single","topic":"IP 数据报格式与分片","expl":"片偏移字段使用8字节单位。","q":"IPv4分片的片偏移以什么为单位？","options":["8比特","1字节","4字节","8字节"],"answer":"D","chapter":4,"sec":"单选题"},{"id":"DX-57","type":"single","topic":"ICMP：ping 与 traceroute","expl":"ping用Echo Request与Echo Reply检测目标响应。","q":"ping正常使用哪组ICMP报文？","options":["连接请求和连接确认","目的不可达和路由通告","地址请求和地址分配","回显请求和回显应答"],"answer":"D","chapter":4,"sec":"单选题"},{"id":"DX-58","type":"single","topic":"ICMP：ping 与 traceroute","expl":"TTL耗尽会丢弃该报文并报告时间超过。","q":"报文TTL减到0，满足发送差错报告条件时路由器通常发什么？","options":["DHCPACK","ICMP回显应答","TCP重传请求","ICMP时间超过"],"answer":"D","chapter":4,"sec":"单选题"},{"id":"DX-59","type":"single","topic":"路由原理与路由表","expl":"最长匹配前缀优先。","q":"目的地址同时匹配/16和/24两条有效路由时，优先选哪条？","options":["/24","/16","先加入表的那条","默认路由"],"answer":"A","chapter":4,"sec":"单选题"},{"id":"DX-60","type":"single","topic":"路由原理与路由表","expl":"下一跳与出接口指明后续交付方向。","q":"路由表里的下一跳主要表示什么？","options":["为到达目标网络而接着交付的设备方向","源主机的MAC地址","目的文件的名称","接收应用的端口"],"answer":"A","chapter":4,"sec":"单选题"},{"id":"DX-61","type":"single","topic":"路由协议：RIP、OSPF 与 BGP","expl":"RIP用16代表无穷大，有效可达跳数上限15。","q":"RIP度量值16表示什么？","options":["默认路由","不可达","可用的16跳路由","直连网络"],"answer":"B","chapter":4,"sec":"单选题"},{"id":"DX-62","type":"single","topic":"路由协议：RIP、OSPF 与 BGP","expl":"OSPF是域内路由协议，BGP交换自治系统间路由。","q":"哪项正确描述OSPF与BGP的典型用途？","options":["OSPF用于域间，BGP用于域内","两者仅用于分配IP","两者仅用于MAC学习","OSPF用于域内，BGP用于域间"],"answer":"D","chapter":4,"sec":"单选题"},{"id":"DX-63","type":"single","topic":"IPv6 概览","expl":"IPv6地址128位，基本首部固定40字节。","q":"IPv6的地址长度与基本首部长度分别是多少？","options":["64位、40字节","128位、20字节","32位、20字节","128位、40字节"],"answer":"D","chapter":4,"sec":"单选题"},{"id":"DX-64","type":"single","topic":"IPv6 概览","expl":"IPv6中间路由器不替源端分片。","q":"IPv6路由器收到大于出接口MTU的待转发报文，正常做法是什么？","options":["丢弃并向源端报告报文过大","截去多余载荷再发","改为IPv4后分片","直接在路由器分片转发"],"answer":"A","chapter":4,"sec":"单选题"},{"id":"DX-65","type":"single","topic":"IP 组播","expl":"IPv4组播范围为224.0.0.0至239.255.255.255。","q":"以下哪项是IPv4组播地址？","options":["239.1.1.1","255.255.255.255","127.0.0.1","192.168.1.1"],"answer":"A","chapter":4,"sec":"单选题"},{"id":"DX-66","type":"single","topic":"IP 组播","expl":"IGMP用于本地链路组成员管理。","q":"IGMP管理哪两者之间的组成员关系？","options":["主机与相邻组播路由器","两个自治系统边界路由器","两台DNS服务器","源主机与TCP接收进程"],"answer":"A","chapter":4,"sec":"单选题"},{"id":"DX-67","type":"single","topic":"移动 IP","expl":"归属地址保持身份，转交地址指示位置。","q":"移动结点接入外地网络后，哪种地址反映它当前位置？","options":["归属地址","环回地址","组播地址","转交地址"],"answer":"D","chapter":4,"sec":"单选题"},{"id":"DX-68","type":"single","topic":"移动 IP","expl":"归属代理通过绑定关系将数据送往转交地址。","q":"归属代理把发往移动结点归属地址的分组送到当前位置，通常采用什么？","options":["隧道转发到转交地址","在归属链路ARP查询远端MAC","向全部网络广播","要求所有应用改掉归属地址"],"answer":"A","chapter":4,"sec":"单选题"}]},{"type":"multi","name":"多选题","items":[{"id":"MX-03","type":"multi","topic":"IP 组播","expl":"IP数据报独立转发，可能走不同路径并乱序到达；IPv4组播中的IGMP用于主机与相邻组播路由器间的成员管理。普通IP数据报通信不要求预建虚电路，A错误。","q":"某IP网络同时承载普通数据报通信和IPv4组播业务。下列解释正确的有（ ）。","options":["普通IP数据报发送前必须先在网络层建立虚电路","同一源和目的之间的不同数据报可能经过不同路径","数据报的到达次序可能与发送次序不同","IGMP用于管理主机与相邻组播路由器之间的组成员关系"],"answer":"BCD","chapter":4,"sec":"多选题"},{"id":"MX-14","type":"multi","topic":"子网划分与 CIDR","expl":"/26块长64，范围为.64至.127。两端分别是网络地址和广播地址，.65至.126可分配。","q":"给定普通IPv4子网192.168.8.64/26，以下哪些配置判断正确？","options":["192.168.8.64可直接分配给普通主机","192.168.8.127是该子网广播地址","192.168.8.126可用作普通主机地址","192.168.8.65可用作网关地址"],"answer":"BCD","chapter":4,"sec":"多选题"},{"id":"MX-15","type":"multi","topic":"ARP 地址解析协议","expl":"首跳链路交付对象是网关，IP目的地址仍表示最终目标。ARP在本地广播域解析下一跳。","q":"主机H把数据发往另一个IPv4子网，路由表指示用本地网关，H没有相关ARP缓存且无代理ARP。以下哪些说法成立？","options":["首跳数据帧的目的MAC是本地网关的MAC","ARP请求通常在本地广播域内广播","H应当用ARP查询远端服务器的MAC","没有地址转换时，IP数据报的目的IP是远端服务器的IP"],"answer":"ABD","chapter":4,"sec":"多选题"},{"id":"MX-16","type":"multi","topic":"IPv6 概览","expl":"IPv4是否允许路由器分片受DF等条件约束。IPv6路由器不会切分转发中的报文，可告知源端包长限制。","q":"对比IPv4和IPv6路由器遇到大于出接口MTU的数据报时的行为，哪些判断正确？","options":["IPv6路由器不会替源端进行分片","允许分片且满足其他条件时，IPv4路由器可分片转发","IPv4的DF置1时，路由器仍可直接分片转发","IPv6路由器通常可用ICMPv6报文过大消息告知源端"],"answer":"ABD","chapter":4,"sec":"多选题"},{"id":"MX-17","type":"multi","topic":"路由原理与路由表","expl":"依次选择可匹配的最长前缀。10.4开头使用/16，其他10开头使用/8，11开头只能使用默认路由。","q":"转发表有默认路由→R1、10.0.0.0/8→R2、10.4.0.0/16→R3，无其他表项。以下转发决定哪些正确？","options":["10.4.9.8走R3","10.4.0.9同时命中两个前缀，应优先选R2","11.4.9.8走R1","10.5.9.8走R2"],"answer":"ACD","chapter":4,"sec":"多选题"},{"id":"MX-18","type":"multi","topic":"路由协议：RIP、OSPF 与 BGP","expl":"RIP基于跳数，OSPF基于链路状态与代价。BGP的选择受多种属性和策略影响，不能视为按跳数择路。","q":"某单位比较RIP、OSPF和BGP。关于三种协议的用途和度量，哪些判断正确？","options":["RIP使用跳数，16表示不可达","BGP只比较跳数，所以总选择经过自治系统最少的路由","BGP用于自治系统之间交换路由信息，可按策略选择路径","OSPF属于链路状态型域内路由协议"],"answer":"ACD","chapter":4,"sec":"多选题"}]},{"type":"fill","name":"填空题","items":[{"id":"TK-02","type":"fill","topic":"移动 IP","expl":"归属地址用于保持移动结点的长期身份，转交地址表示当前接入位置。归属代理据此将发往归属地址的数据隧道转发到当前位置。","q":"移动IP中，移动结点保持归属地址不变。归属代理向其当前接入位置进行隧道转发时，使用的表示当前位置的地址称为________地址。","options":[],"answer":"转交","accept":["转交","转交地址","care-of address"],"chapter":4,"sec":"填空题"},{"id":"TK-08","type":"fill","topic":"子网划分与 CIDR","expl":"/27块长32，这一块从.128到.159，最后一个地址的主机位全1。","q":"在普通子网192.168.40.128/27中，定向广播地址为________。","options":[],"answer":"192.168.40.159","chapter":4,"sec":"填空题"},{"id":"TK-09","type":"fill","topic":"IP 数据报格式与分片","expl":"片偏移单位是8字节，100乘8等于800。","q":"一个IPv4分片的片偏移字段值为100。该片载荷从原始数据报载荷起点之后第________字节处开始，起点按0计。","options":[],"answer":"800","chapter":4,"sec":"填空题"}]},{"type":"short","name":"简答题","items":[{"id":"JD-07","type":"short","topic":"子网划分与 CIDR","expl":"/24保留8位主机位，采用常见的末字节0和255即可识别两端地址。","q":"普通子网192.168.1.0/24的网络地址和广播地址分别是什么？可用地址有多少个？请写出计算依据。","options":[],"answer":"网络地址192.168.1.0（1分）。广播地址192.168.1.255（1分）。可用254个（1分）。8位主机位形成256个地址，扣除网络和广播两个地址（1分）。","chapter":4,"sec":"简答题"},{"id":"JD-08","type":"short","topic":"ARP 地址解析协议","expl":"帧先交给本地下一跳，远端IP仍表示最终目标。","q":"ARP用于解决什么问题？请求和正常应答通常采用广播还是单播？跨网段发送时通常解析谁的MAC地址？","options":[],"answer":"解析本地IPv4地址对应MAC（1分）。请求广播（1分）。正常应答单播（1分）。跨网段通常解析本地下一跳网关的MAC（1分）。","chapter":4,"sec":"简答题"},{"id":"JD-09","type":"short","topic":"路由原理与路由表","expl":"沿转发表把报文送向目标网络即可，不要求手工配置命令。","q":"路由器转发IP数据时主要查看哪个地址？路由表中的下一跳、出接口分别表示什么？默认路由在什么时候使用？","options":[],"answer":"查看目的IP（1分）。下一跳是接着交付的路由方向或设备（1分）。出接口是发送报文的本机接口（1分）。没有更具体匹配路由时可用默认路由（1分）。","chapter":4,"sec":"简答题"}]},{"type":"case","name":"综合题","items":[{"id":"ZH-01","type":"case","topic":"子网划分与 CIDR","expl":"可交代“为20台电脑在192.168.10.0/24分配静态地址，保留网关.1，提交逐机IP、掩码255.255.255.0、网关表，检查重复和保留地址，并列出部署检查步骤”。这里主要考需求表达和结果核验。","q":"【背景与目标】某办公室新增20台电脑，连接同一台交换机，位于同一个IPv4子网。电脑需通过现有网关访问单位内部服务器，全部使用静态地址。\n【已知条件】可用网段为192.168.10.0/24，网关已配置为192.168.10.1。该子网除网关外没有其他已占用地址。设备接口已接通，不要求你写厂家命令。\n【作答任务】写一段发给AI的任务说明，要求它制作可用于配置的地址表。说明应向AI交代哪些条件（4分），要求它交付和检查什么（4分），你准备怎样检查表格并验证部署（4分）。不要求列出全部20台电脑，可用连续范围举例。","options":[],"answer":"（1）说明20台电脑、同一子网、静态配置（2分），给出/24网段与现有网关（2分）。\n（2）要求输出每台终端的IP、掩码、网关（2分），要求地址唯一并避开网络地址、广播地址、网关（2分）。\n（3）例如使用.10至.29，核对数量和地址合法性（2分），部署后抽测终端到网关及内部服务器的连通性（2分）。合计12分。","chapter":4,"sec":"综合题"},{"id":"ZH-04","type":"case","topic":"IPv4 地址与分类编址","expl":"/24的网络地址为.0，广播为.255。修改可以选任何题设中未占用的合法地址，评分接受等价方案。","q":"【背景与目标】某办公室给三台电脑配置静态IPv4地址，均使用192.168.1.0/24，网关已配置为192.168.1.1。要求三台电脑都能正常访问网关。\n【AI给出的表】A：192.168.1.10，B：192.168.1.10，C：192.168.1.255。三台掩码均为255.255.255.0，网关均为192.168.1.1。除网关和表中设备外没有其他已占用地址。\n【作答任务】指出表中的两处地址问题并解释原因（6分），为B、C分别给出合法的修改示例，A不改（4分），给出一项部署后的检查（2分）。无需重新划分子网。","options":[],"answer":"A与B地址重复，可能造成地址冲突（3分）。C用了本/24的广播地址，不能当普通主机地址（3分）。例如B改.11，C改.12，两地址合法、不同且不占网关（各2分）。部署后检查地址并从三台终端测试网关可达，答出有效检查（2分）。合计12分。","chapter":4,"sec":"综合题"},{"id":"ZH-05","type":"case","topic":"路由原理与路由表","expl":"现有组内通信缩小了问题范围。增加三层转发并正确设置终端网关，才能实现题目要求的跨网段互通。","q":"【背景与目标】办公室和实训室共用一台二层交换机，分别划入VLAN 10和VLAN 20。办公室地址为192.168.10.0/24，实训室为192.168.20.0/24。组内通信已正常，新增需求是两组能够相互访问。\n【已知条件】现场另有一台支持VLAN间路由的三层设备，可作为两个子网的网关。网线和接口正常。本题无需考虑访问控制策略。\n【AI意见】“两组接在同一台交换机，所以只要把端口都设为全双工，就能跨VLAN互通，无须配置网关。”\n【作答任务】评价AI意见并说明原因（4分），给出实现互通需要补充的配置类别及网关示例（4分），说明如何验收（4分）。不用写厂家命令。","options":[],"answer":"指出全双工只涉及链路收发，不能替代跨VLAN路由（2分），不同VLAN且不同子网需三层转发（2分）。配置三层设备上两个VLAN的网关接口并启用转发，例如.10.1与.20.1（2分），终端分别设置本子网网关，保证接入/互联能承载相应VLAN（2分）。两组分别测试本地网关（2分），再双向测试对端主机可达（2分）。合计12分。","chapter":4,"sec":"综合题"},{"id":"ZH-08","type":"case","topic":"ARP 地址解析协议","expl":"题干已提供正确网关与路由信息，先验证报文是否真正穿过网关。无需凭目的MAC和目的IP不同就修改ARP。","q":"【背景与目标】电脑H为192.168.10.20/24，通过本地网关192.168.10.1访问服务器192.168.20.10。两端地址与网关参数已核对正确，网关具备到服务器网段的路由。本题无地址转换。\n【观察结果】H发出的帧，目的MAC是本地网关的MAC，帧内IP数据报的目的IP是192.168.20.10。尚未观察网关出接口是否发出这个数据报。\n【AI意见】“帧的目的MAC与IP指向不同设备，说明ARP错误，应把H的默认网关改成服务器IP。”\n【作答任务】解释两个目的地址各自的作用，评价AI意见（6分）。说明下一步应在哪两处比较同一个数据报（4分），写出修复后的一项业务验证（2分）。","options":[],"answer":"目的MAC用于本地链路向网关交付（2分），目的IP表示最终服务器（2分），因此现象正常，网关不应改成远端服务器（2分）。在网关入接口核对收到该分组（2分），在通往服务器网段的出接口核对是否转发同一分组（2分）。从H访问服务器上的指定实际服务（2分）。合计12分。","chapter":4,"sec":"综合题"}]}]},{"title":"第 5 章　传输层","sections":[{"type":"single","name":"单选题","items":[{"id":"DX-69","type":"single","topic":"传输层的功能与端口","expl":"传输层使用端口实现复用分用。","q":"收到TCP报文后，接收主机依靠哪个字段帮助选择目标端点？","options":["源MAC","FCS","目的端口","TTL"],"answer":"C","chapter":5,"sec":"单选题"},{"id":"DX-70","type":"single","topic":"传输层的功能与端口","expl":"连接可由源IP、源端口、目的IP、目的端口标识。","q":"同一服务器的TCP 443端口可同时服务多个连接，主要靠什么区分？","options":["仅服务器的443端口","仅报文使用的TCP协议号","双方IP地址和端口组成的四元组","仅服务器的MAC地址"],"answer":"C","chapter":5,"sec":"单选题"},{"id":"DX-71","type":"single","topic":"UDP 协议","expl":"UDP以数据报为单位提供无连接服务。","q":"关于UDP，哪项描述正确？","options":["无连接，保留报文边界","面向连接，逐字节确认","无连接，自身保证按序","面向连接，提供字节流"],"answer":"A","chapter":5,"sec":"单选题"},{"id":"DX-72","type":"single","topic":"UDP 协议","expl":"UDP本身没有可靠确认重传机制。","q":"UDP应用需要补传丢失报文，应如何实现？","options":["只需把目的端口改大","只需增加UDP长度字段","直接依赖UDP自动重传","由应用按需设计确认与重传"],"answer":"D","chapter":5,"sec":"单选题"},{"id":"DX-73","type":"single","topic":"TCP 三次握手与四次挥手","expl":"SYN占用一个序号，确认号为下一个期望序号。","q":"服务端SYN的初始序号为100，SYN不带数据，客户端第三次握手ACK通常为多少？","options":["102","99","101","100"],"answer":"C","chapter":5,"sec":"单选题"},{"id":"DX-74","type":"single","topic":"TCP 三次握手与四次挥手","expl":"第二次既确认对方SYN又同步自己的初始序号。","q":"三次握手第二个报文通常同时带什么标志？","options":["只有SYN","FIN和ACK","SYN和ACK","只有FIN"],"answer":"C","chapter":5,"sec":"单选题"},{"id":"DX-75","type":"single","topic":"TCP 可靠传输","expl":"累计确认号表示下一个期望字节。","q":"TCP确认号为2000通常表示什么？","options":["期望下一个连续字节的序号为2000","刚收到的最后一个字节必为2000","已经确认2000个报文段","发送窗口一定为2000字节"],"answer":"A","chapter":5,"sec":"单选题"},{"id":"DX-76","type":"single","topic":"TCP 可靠传输","expl":"数据覆盖1000至1099，下一期待1100。","q":"TCP收到起始序号1000、长度100字节的按序数据，无缺口且无SYN/FIN，下一确认号为多少？","options":["1099","100","1100","1001"],"answer":"C","chapter":5,"sec":"单选题"},{"id":"DX-77","type":"single","topic":"TCP 流量控制","expl":"接收端通告rwnd以限制发送量。","q":"TCP的接收窗口rwnd主要反映什么？","options":["最大TCP首部长度","网络中路由器总缓存","发送端已选择的路由数","接收端可接纳的数据范围"],"answer":"D","chapter":5,"sec":"单选题"},{"id":"DX-78","type":"single","topic":"TCP 流量控制","expl":"可新增发送量要扣除已经占用窗口的未确认数据。","q":"rwnd为3000 B，cwnd足够大，已有1000 B未确认，窗口不变时最多再发多少新数据？","options":["1000 B","4000 B","3000 B","2000 B"],"answer":"D","chapter":5,"sec":"单选题"},{"id":"DX-79","type":"single","topic":"TCP 拥塞控制","expl":"拥塞窗口由TCP发送方维护。","q":"cwnd主要由哪个端点根据网络拥塞情况维护？","options":["默认网关的ARP进程","接收端DNS进程","发送端","接收端网卡驱动"],"answer":"C","chapter":5,"sec":"单选题"},{"id":"DX-80","type":"single","topic":"TCP 拥塞控制","expl":"接收端有空间不代表网络路径没有拥塞。","q":"接收窗口很大，但网络出现拥塞迹象，发送方应怎样做？","options":["只看接收窗口继续满速发送","把rwnd当作链路速率","让路由器代替TCP确认数据","按拥塞控制减少注入网络的数据"],"answer":"D","chapter":5,"sec":"单选题"}]},{"type":"multi","name":"多选题","items":[{"id":"MX-19","type":"multi","topic":"TCP 三次握手与四次挥手","expl":"两端各自的SYN都占用一个序号。第二次报文确认客户端SYN并同步服务端序号，第三次确认服务端SYN。","q":"一次普通TCP三次握手不携带应用数据。客户端初始序号100，服务端初始序号900。哪些字段判断成立？","options":["服务端第二次报文的SYN使用序号900","客户端第三次报文的ACK为901","服务端第二次报文的ACK为101","客户端第三次报文的ACK为900"],"answer":"ABC","chapter":5,"sec":"多选题"},{"id":"MX-20","type":"multi","topic":"TCP 拥塞控制","expl":"未确认量由两个窗口中较小者限制。只增大较大的接收窗口不会扩大当前可发送量。","q":"一条TCP连接的rwnd为8000 B、cwnd为3000 B，已有2000 B未确认。忽略其他限制并假设窗口暂时不变。哪些结论正确？","options":["把rwnd提升至12000 B就能立刻多发4000 B","发送方现在最多再发1000 B新数据","当前未确认量的上限由cwnd约束","cwnd与网络拥塞控制有关，rwnd与接收端能力有关"],"answer":"BCD","chapter":5,"sec":"多选题"},{"id":"MX-21","type":"multi","topic":"UDP 协议","expl":"UDP提供端口分用和无连接的数据报服务。顺序和重传等要求须由应用按需设计。","q":"设计基于UDP的实时遥测应用。下列哪些说法正确？","options":["可以用目的端口帮助识别接收端点","数据报传输前无须建立UDP连接","可依赖UDP保证数据报按发送顺序交付","应用可以增加序号来判断乱序或缺口"],"answer":"ABD","chapter":5,"sec":"多选题"}]},{"type":"fill","name":"填空题","items":[{"id":"TK-03","type":"fill","topic":"传输层的功能与端口","expl":"IP地址先确定主机，传输层再用端口区分通信端点。接收报文时目的端口用于定位相应接收端点。完整TCP连接还需要源/目的IP和端口等共同区分。","q":"同一主机同时运行多个网络应用，TCP或UDP主要通过首部中的________号区分接收进程所使用的通信端点。","options":[],"answer":"目的端口","accept":["目的端口","端口","目的端口号"],"chapter":5,"sec":"填空题"},{"id":"TK-10","type":"fill","topic":"TCP 可靠传输","expl":"新数据覆盖3000到3599，下一个期望字节为3600。","q":"TCP接收方此前已按序收到序号小于3000的字节。现在又按序收到起始序号3000、载荷600 B且无SYN或FIN的报文段。新的累计确认号为________。","options":[],"answer":"3600","chapter":5,"sec":"填空题"}]},{"type":"short","name":"简答题","items":[{"id":"JD-10","type":"short","topic":"TCP 三次握手与四次挥手","expl":"把握双方各自同步一个发送方向即可。第二次合并确认和同步，第三次完成对服务端同步信息的确认。","q":"TCP通常三次握手中，第二个报文带SYN＋ACK，第三个报文带ACK。请说明第二个报文包含的两项信息，以及第三个报文确认了什么。","options":[],"answer":"第二次报文确认客户端SYN（1分），同时发送服务端SYN及其初始序号（1分）。第三次ACK确认服务端SYN及其初始序号（1分），让服务端得知自己的序号同步信息已被客户端收到并确认（1分）。","chapter":5,"sec":"简答题"},{"id":"JD-11","type":"short","topic":"UDP 协议","expl":"按两个已给定的比较维度回答即可。","q":"从连接建立和可靠交付两个方面，简述TCP与UDP的区别。","options":[],"answer":"TCP面向连接（1分），UDP无连接（1分）。TCP通过确认重传等提供可靠传输（1分），UDP自身不保证可靠交付（1分）。","chapter":5,"sec":"简答题"},{"id":"JD-12","type":"short","topic":"TCP 流量控制","expl":"无需窗口运算，只要理解接收端与网络两个限制来源。","q":"TCP流量控制和拥塞控制分别关注什么？当接收端忙或网络拥塞时，发送方一般应如何调整发送量？","options":[],"answer":"流量控制关注接收端接收能力（1分）。拥塞控制关注网络负荷（1分）。接收能力不足时减少或暂停新增发送（1分）。出现拥塞迹象时适当减少发送量（1分）。","chapter":5,"sec":"简答题"}]}]},{"title":"第 6 章　应用层","sections":[{"type":"single","name":"单选题","items":[{"id":"DX-81","type":"single","topic":"应用层协议原理","expl":"浏览器是请求者，Web服务端提供资源。","q":"浏览器请求网页、服务器返回内容，主要体现哪种模型？","options":["客户/服务器","电路交换","令牌环访问","纯对等文件分发"],"answer":"A","chapter":6,"sec":"单选题"},{"id":"DX-82","type":"single","topic":"应用层协议原理","expl":"P2P结点可以兼有客户和服务器角色。","q":"P2P文件分发中，一个结点下载同时向别人上传片段，说明什么？","options":["上传后结点不能再下载","同一结点可兼任资源请求者和提供者","所有文件必须来自固定中心服务器","P2P不使用应用协议"],"answer":"B","chapter":6,"sec":"单选题"},{"id":"DX-83","type":"single","topic":"DNS 域名系统","expl":"递归解析器替客户端追查所需结果。","q":"主机向本地DNS递归解析器查询，通常希望它返回什么？","options":["新的MAC地址","只提供下一台服务器让主机逐级追问","最终查询结果或失败结果","新的DHCP租约"],"answer":"C","chapter":6,"sec":"单选题"},{"id":"DX-84","type":"single","topic":"DNS 域名系统","expl":"TTL内的有效缓存可复用。","q":"解析器有未过期的匹配DNS缓存记录时，通常怎样做？","options":["必须先关闭缓存才可返回","可直接用缓存回答","必须改用ARP验证域名","必须每次从根服务器重新查询"],"answer":"B","chapter":6,"sec":"单选题"},{"id":"DX-85","type":"single","topic":"HTTP 与万维网","expl":"可用Cookie和会话机制维护业务状态。","q":"HTTP“无状态”主要表示什么？","options":["服务器不能保存任何数据","协议本身不自动记住前后请求的业务状态","每次访问都不需要响应","每个对象都必须使用UDP"],"answer":"B","chapter":6,"sec":"单选题"},{"id":"DX-86","type":"single","topic":"HTTP 与万维网","expl":"HTML和两张图片共3个对象。","q":"一份HTML引用两张图片，每对象使用一个非持久HTTP连接，无缓存和重试，共需几条TCP连接？","options":["4","3","2","1"],"answer":"B","chapter":6,"sec":"单选题"},{"id":"DX-87","type":"single","topic":"电子邮件","expl":"SMTP用于邮件提交和转送。","q":"邮件从发送方服务器转到收件方服务器，通常使用哪个协议？","options":["FTP","IMAP","POP3","SMTP"],"answer":"D","chapter":6,"sec":"单选题"},{"id":"DX-88","type":"single","topic":"电子邮件","expl":"IMAP支持服务器端邮箱访问与状态管理。","q":"希望多台设备同步服务器上的邮件夹和已读状态，通常适合哪个协议？","options":["FTP","IMAP","SMTP","DHCP"],"answer":"B","chapter":6,"sec":"单选题"},{"id":"DX-89","type":"single","topic":"FTP 文件传输","expl":"传统FTP采用控制和数据双连接。","q":"传统FTP登录命令与文件内容分别经什么连接？","options":["UDP连接、TCP连接","控制连接、数据连接","数据连接、控制连接","同一条控制连接、同一条控制连接"],"answer":"B","chapter":6,"sec":"单选题"},{"id":"DX-90","type":"single","topic":"FTP 文件传输","expl":"控制通道正常不代表数据通道可用。","q":"FTP控制连接正常，但数据连接建立失败，最可能出现什么？","options":["文件必定通过控制连接传完","控制连接必定从未建立","命令可到达而文件无法正常传输","FTP改用ICMP传文件"],"answer":"C","chapter":6,"sec":"单选题"},{"id":"DX-91","type":"single","topic":"DHCP","expl":"DISCOVER、OFFER、REQUEST、ACK构成常见初次获址流程。","q":"DHCP首次正常获取租约的过程依次是什么？","options":["提供、请求、发现、确认","发现、确认、提供、请求","发现、提供、请求、确认","请求、发现、确认、提供"],"answer":"C","chapter":6,"sec":"单选题"},{"id":"DX-92","type":"single","topic":"DHCP","expl":"中继把客户端广播请求转送给另一网段服务器。","q":"客户端与DHCP服务器不在同一广播域，需要什么帮助转送发现请求？","options":["DHCP中继","仅在Trunk放行两个VLAN","TCP三次握手","DNS缓存"],"answer":"A","chapter":6,"sec":"单选题"}]},{"type":"multi","name":"多选题","items":[{"id":"MX-07","type":"multi","topic":"应用层协议原理","expl":"该行为符合P2P角色特征；参与通信的结点仍需遵守应用层协议。","q":"某文件分发系统允许一个结点下载文件片段，同时向其他结点提供片段。下列判断正确的有（ ）。","options":["只要结点上传文件，它就永远不能作为客户","该结点可以同时承担请求者和服务提供者角色","结点之间仍须遵循约定的报文格式和交互规则","采用P2P后就不再需要传输层提供通信服务"],"answer":"BC","chapter":6,"sec":"多选题"},{"id":"MX-22","type":"multi","topic":"DNS 域名系统","expl":"DNS、IP可达和HTTP响应属于不同环节。用域名访问并检查业务结果可验证范围更完整。","q":"用户通过域名访问内部Web网站。有关DNS和Web验收，哪些判断合理？","options":["直接ping服务器IP不检查域名解析","若本地解析器有尚有效的匹配缓存，可直接回答","域名解析成功就能证明指定Web页面正常","通过域名请求页面并核对预期响应，可检验完整业务路径"],"answer":"ABD","chapter":6,"sec":"多选题"},{"id":"MX-23","type":"multi","topic":"FTP 文件传输","expl":"SMTP用于邮件提交和转送，IMAP用于访问与同步服务器端邮箱。传统FTP分开使用控制连接和数据连接。","q":"下列关于邮件和传统FTP通信过程的判断，哪些正确？","options":["传统FTP的文件数据一定和登录命令共用控制连接","IMAP适合让多台客户端看到服务器上的同一邮箱状态","传统FTP的控制连接正常时，数据连接仍可能建立失败","邮件服务器之间可以用SMTP转送邮件"],"answer":"BCD","chapter":6,"sec":"多选题"},{"id":"MX-24","type":"multi","topic":"DHCP","expl":"首次正常获址经历发现、提供、请求、确认。收到OFFER还要请求并等待服务器确认。","q":"假设同一广播域内有可用的IPv4 DHCP服务器。主机第一次获取地址且还没有配置IPv4地址。哪些判断正确？","options":["客户端发DHCPDISCOVER寻找服务器","服务器可通过DHCPACK确认地址租约","服务器用DHCPOFFER给出可用配置","客户端收到任意OFFER就完成租约确认"],"answer":"ABC","chapter":6,"sec":"多选题"}]},{"type":"fill","name":"填空题","items":[{"id":"TK-04","type":"fill","topic":"HTTP 与万维网","expl":"本题限定每条非持久连接只获取一个对象，HTML和两张图片共三个对象，故需要三条TCP连接。题目不要求计算RTT。","q":"使用非持久HTTP/1.0获取1个HTML文件及其引用的2个小图片。禁用并行，每条TCP连接只获取1个对象且无失败重试，共需建立________条TCP连接。","options":[],"answer":"3","chapter":6,"sec":"填空题"},{"id":"TK-11","type":"fill","topic":"DNS 域名系统","expl":"DNS以TTL限制缓存可复用的时间。该缩写也用于其他协议，此处指DNS记录的缓存有效时间。","q":"本地DNS解析器的有效缓存记录还有90秒才过期，英文缩写________表示记录所带的生存时间字段。","options":[],"answer":"TTL","chapter":6,"sec":"填空题"},{"id":"TK-12","type":"fill","topic":"DHCP","expl":"DHCP服务器使用UDP 67接收客户端消息，客户端通常使用UDP 68接收响应。","q":"在同一局域网里，IPv4 DHCP客户端向服务器发送初次发现报文时，UDP的目的端口号为________。","options":[],"answer":"67","chapter":6,"sec":"填空题"}]},{"type":"short","name":"简答题","items":[{"id":"JD-13","type":"short","topic":"DNS 域名系统","expl":"利用明确的“无法解析”提示即可判断方向。","q":"分别说明DNS和HTTP的用途。如果使用IP可以打开网页，但浏览器提示域名无法解析，应优先检查哪个服务？修复后怎样验证？","options":[],"answer":"DNS解析域名（1分）。HTTP交换Web请求与响应（1分）。优先查DNS（1分）。重新通过域名打开预期网页（1分）。","chapter":6,"sec":"简答题"},{"id":"JD-14","type":"short","topic":"FTP 文件传输","expl":"控制通道正常只能说明命令可达，文件内容的传输另依赖数据通道。","q":"某用户能通过传统FTP登录并发出下载命令，但数据连接建立失败。请分别说明控制连接与数据连接的用途，判断文件能否依靠仍正常的控制连接下载，并说明原因。","options":[],"answer":"控制连接传送命令和响应（1分），数据连接传送文件内容（1分）。不能据此依靠控制连接完成该下载（1分），传统FTP的文件传输需要独立的数据连接成功建立（1分）。","chapter":6,"sec":"简答题"},{"id":"JD-15","type":"short","topic":"DHCP","expl":"考查自动配置的基本作用和常见参数。","q":"DHCP的主要用途是什么？写出它可给终端提供的三项网络配置。","options":[],"answer":"自动获取网络配置（1分）。IP地址、掩码、网关、DNS任写三项（各1分）。","chapter":6,"sec":"简答题"}]},{"type":"case","name":"综合题","items":[{"id":"ZH-02","type":"case","topic":"DHCP","expl":"任务说明应把业务目标和参数核查说清。自动取得IP只完成部分要求，还要验证DNS与Web的实际使用。","q":"【背景与目标】一间机房有30台电脑。管理员已为它们所在子网配置好DHCP服务和内部DNS，内部教学网站运行正常。现在要让电脑自动获得配置，并通过内部域名访问网站。\n【已知条件】电脑网卡和交换机链路均正常，客户端可以到达这些服务。DNS服务器地址和网站域名由管理员提供，你可以在任务说明中称它们为“指定DNS”和“指定域名”。\n【作答任务】写给AI的操作任务，明确目标和需要核对的配置参数（6分），要求AI给出终端配置与检查步骤（2分），设计能证明自动配置及域名访问成功的验收（4分）。不要求设计DHCP服务器或编写命令。","options":[],"answer":"交代30台电脑使用自动获取配置（2分），要求核对IP、掩码、网关和指定DNS（每项1分，共4分）。要求给出设置自动获取及重新获取后检查参数的步骤（2分）。验收检查取得属于目标子网的有效配置（2分），通过指定域名打开预期教学页面（2分）。合计12分。","chapter":6,"sec":"综合题"},{"id":"ZH-06","type":"case","topic":"HTTP 与万维网","expl":"IP回显、DNS解析和HTTP服务分别涉及不同环节。验收必须覆盖员工实际的域名访问流程。","q":"【背景与目标】员工平时在浏览器输入内部域名访问Web系统。服务器IP为192.168.30.10，正确的内部DNS记录应把指定域名指向这个地址。服务器网页已部署。\n【AI验收报告】AI只从员工电脑执行了一次ping 192.168.30.10，收到回应，便声称“域名和网站全部正常”，没有做域名查询，也没有打开网页。\n【作答任务】说明这次测试已证明的内容及尚未检查的两项内容（4分）。给出DNS检查与判定标准（4分），给出Web业务检查与判定标准（4分）。允许用自然语言描述操作。","options":[],"answer":"ping回应说明该电脑到服务器IP的回显通信在本次测试中可用（2分），尚未检查域名解析和Web页面响应（各1分）。从员工端查询指定域名（2分），核对是否解析为192.168.30.10（2分）。用浏览器通过指定域名打开网站（2分），核对预期页面或业务响应（2分）。合计12分。","chapter":6,"sec":"综合题"},{"id":"ZH-07","type":"case","topic":"DHCP","expl":"先从客户端配置和与正常终端的差异入手，能减少无目的修改。修复要回到自动配置的原始要求。","q":"【背景与目标】机房电脑应自动获取IPv4配置。现在同一台交换机上的部分电脑可正常获址，电脑H却显示没有取得有效地址。H的网线已接通，网卡已启用，暂未核对其IPv4设置。\n【已有条件】DHCP服务器仍在提供服务，同交换机已有正常获址电脑可作为对照。管理员可以查看H的配置并检查DHCP交互。\n【AI意见】“先把H设为一个随便选择的静态IP，只要能上网就算修好。”\n【作答任务】说明这项建议与原目标的差距（4分），给出两项优先检查并说明各查什么（4分），写出修复后的验收要求（4分）。无需分析全部DHCP故障类型。","options":[],"answer":"随意静态地址可能冲突或参数不符（2分），即使暂时可用也未验证自动获址目标（2分）。先查H是否设置自动获取地址（2分），再查H是否发出DISCOVER及是否收到OFFER/ACK，或核对H所在端口VLAN是否与正常电脑一致，答出另一项有针对性的检查（2分）。重新获取后检查有效IP、掩码、网关、DNS等参数（2分），验证指定服务可访问（2分）。合计12分。","chapter":6,"sec":"综合题"}]}]}]};</script>
+<script>
+(function(){
+"use strict";
+var U = DATA.units, ITEMS = [], IDX = {};
+U.forEach(function(u,ui){
+  (u.sections||[]).forEach(function(s){
+    (s.items||[]).forEach(function(it){
+      var o = Object.assign({}, it, {utitle:u.title, sec:s.name, uidx:ui, uid:u.title.split("　")[0]});
+      ITEMS.push(o); IDX[o.id] = o;
+    });
+  });
+});
+var TOTAL = ITEMS.length;
+var KEY = "netq_v1";
+var S = load();
+var Q = null;
+var TYPE_NAME = {single:"单选题", multi:"多选题", fill:"填空题", short:"简答题", case:"综合题"};
+
+function load(){
+  var d = {res:{}, fav:{}, pick:{}, theme:"light", last:null};
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var o = JSON.parse(raw); d.res = o.res||{}; d.fav = o.fav||{}; d.pick = o.pick||{}; d.theme = o.theme||"light"; d.last = o.last||null; }
+  } catch(e){}
+  return d;
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function $(sel){ return document.querySelector(sel); }
+function toast(msg){ var t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("on"); },1500); }
+function applyTheme(){ document.documentElement.setAttribute("data-theme", S.theme||"light"); }
+function stat(){
+  var done=0, right=0;
+  for (var id in S.res){ if (!IDX[id]) continue; done++; if (S.res[id]===1) right++; }
+  return {done:done, right:right, wrong:done-right, rate: done? Math.round(right/done*100):0};
+}
+function wrongIds(){ return Object.keys(S.res).filter(function(id){ return IDX[id] && S.res[id]===0; }); }
+function favIds(){ return Object.keys(S.fav).filter(function(id){ return IDX[id]; }); }
+function unitIds(i){ return U[i].sections.reduce(function(a,s){ return a.concat(s.items.map(function(it){ return it.id; })); }, []); }
+function unitDone(i){ var ids=unitIds(i), n=0; ids.forEach(function(id){ if (S.res[id]!==undefined) n++; }); return n; }
+function typeIds(t){ return ITEMS.filter(function(x){ return x.type===t; }).map(function(x){ return x.id; }); }
+function letters(n){ return "ABCD".slice(0,n).split(""); }
+function mins(ms){ var s=Math.round(ms/1000), m=Math.floor(s/60); s%=60; return m? m+" 分 "+s+" 秒" : s+" 秒"; }
+function isObjective(it){ return it.type==="single" || it.type==="multi"; }
+
+/* ---------- 首页 ---------- */
+function home(){
+  var st = stat();
+  var h = '<div class="hd">'
+    + '<div class="hd-row"><div><h1>计算机网络技术Ⅰ<br>期末刷题</h1><p>6 章 · '+TOTAL+' 题 · 5 种题型 · 可离线 · 记录只存本机</p></div>'
+    + '<button class="tbtn" data-act="theme" aria-label="切换主题">'+(S.theme==="dark"?"☀️":"🌙")+'</button></div>'
+    + '<div class="stats"><div><b>'+st.done+'</b><span>已做 / '+TOTAL+'</span></div>'
+    + '<div><b>'+st.rate+'%</b><span>正确率</span></div><div><b>'+st.wrong+'</b><span>错题</span></div></div>'
+    + '<div class="bar"><i style="width:'+Math.min(100,st.done/TOTAL*100).toFixed(1)+'%"></i></div></div>';
+  h += '<main class="wrap">';
+  h += '<div class="grid2">';
+  if (S.last && S.last.ids && S.last.ids.length) {
+    h += '<button class="act primary" data-act="resume">继续练习<small>上次：'+esc(S.last.title||"")+' 第 '+((S.last.i||0)+1)+' 题</small></button>';
+  } else {
+    h += '<button class="act primary" data-act="start-all">开始刷题<small>从第 1 题顺序开始</small></button>';
+  }
+  h += '<button class="act" data-act="start-random">随机 50 题<small>打乱顺序自测</small></button>';
+  h += '<button class="act" data-act="start-all">顺序刷全部<small>6 章按顺序</small></button>';
+  h += '<button class="act" data-act="start-wrong">错题本<small>'+st.wrong+' 道待复习</small></button>';
+  h += '</div>';
+
+  h += '<h2 class="sec-h">按题型专项练习</h2><div class="typerow">';
+  ["single","multi","fill","short","case"].forEach(function(t){
+    h += '<button class="chip" data-act="type" data-v="'+t+'">'+TYPE_NAME[t]+'<b>'+typeIds(t).length+'</b></button>';
+  });
+  h += '</div>';
+
+  h += '<h2 class="sec-h">按章节练习</h2><div class="units">';
+  U.forEach(function(u,i){
+    var ids=unitIds(i), n=ids.length, dn=unitDone(i);
+    var chips = u.sections.map(function(s){ return s.name.replace("题","")+s.items.length; }).join(" · ");
+    h += '<button class="unit" data-act="unit" data-v="'+i+'">'
+      + '<div class="u-badge">'+(i+1)+'</div>'
+      + '<div class="u-main"><div class="u-title">'+esc(u.title.split("　").slice(1).join("　")||u.title)+'</div>'
+      + '<div class="u-sub">'+chips+' · 已做 '+dn+'/'+n+'</div>'
+      + '<div class="u-bar"><i style="width:'+(n?dn/n*100:0).toFixed(0)+'%"></i></div></div>'
+      + '<div class="chev">›</div></button>';
+  });
+  h += '</div>';
+  h += '<div class="grid2" style="margin-top:12px">'
+    + '<button class="act" data-act="fav-list">收藏夹<small>'+favIds().length+' 道题</small></button>'
+    + '<button class="act" data-act="reset">清空成绩<small>重新开始统计</small></button></div>';
+  h += '<div class="foot">题目来自《计算机网络技术Ⅰ》期末练习题库 · 共 '+TOTAL+' 题<br>'
+    + '答案与解析随题附上；点右上角「添加到主屏幕」，可像 App 一样离线打开</div>';
+  h += '</main>';
+  render(h);
+  window.scrollTo(0,0);
+}
+
+/* ---------- 练习 ---------- */
+function start(ids, title, mode, startIdx){
+  if (!ids || !ids.length) { toast("这里还没有题目"); return; }
+  Q = {ids:ids, i:startIdx||0, title:title, mode:mode, revealed:false, picked:null, sel:[], t0:Date.now()};
+  S.last = {ids:ids, i:Q.i, title:title, mode:mode}; save();
+  quiz(); window.scrollTo(0,0);
+}
+function current(){ return IDX[Q.ids[Q.i]]; }
+function quiz(){
+  var it = current(), n = Q.ids.length;
+  var obj = isObjective(it);
+  var done = S.res[it.id]!==undefined;
+  var revealed = Q.revealed || done;
+  var h = '<div class="q-hd"><button class="back" data-act="home" aria-label="返回">‹</button>'
+    + '<div class="q-prog"><b>'+(Q.i+1)+'</b> / '+n+'</div>'
+    + '<button class="star '+(S.fav[it.id]?"on":"")+'" data-act="fav" aria-label="收藏">'+(S.fav[it.id]?"★":"☆")+'</button></div>'
+    + '<div class="q-bar"><i style="width:'+((Q.i+1)/n*100).toFixed(1)+'%"></i></div>';
+  h += '<main class="wrap" style="padding-bottom:16px">';
+  h += '<div class="tagrow"><span class="tag">'+esc(it.sec)+'</span>'
+    + '<span class="tag ghost">'+esc(it.uid)+'</span>'
+    + '<span class="tag ghost">'+esc(it.topic)+'</span></div>';
+  h += '<div class="q">'+fmtQ(it)+'</div>';
+  if (it.type === "multi" && !revealed) h += '<div class="multihint">多选题 · 选好后点下方「提交答案」，少选或多选均不得分</div>';
+
+  if (obj) {
+    var opts = it.options||[];
+    var sel = Q.sel||[];
+    var picked = Q.picked;
+    if ((!sel || !sel.length) && done && it.type==="multi" && S.pick[it.id]) sel = S.pick[it.id];
+    if (picked==null && done && S.pick[it.id]!==undefined) picked = S.pick[it.id];
+    h += '<div class="opts">';
+    opts.forEach(function(o,k){
+      var cls = "opt", mark = "";
+      var L = letters(opts.length)[k];
+      var isRight = it.answer.indexOf(L) >= 0;
+      var chosen = (it.type==="multi") ? sel.indexOf(k)>=0 : (k===picked);
+      if (revealed) {
+        if (isRight && (it.type==="single" || chosen)) cls += " right";
+        else if (isRight && it.type==="multi" && !chosen) { cls += " miss"; mark = '<span style="font-size:11px;color:var(--warn);font-weight:700">漏选</span>'; }
+        else if (chosen) cls += " wrong";
+        else cls += " dim";
+      } else if (it.type==="multi" && chosen) {
+        cls += " sel";
+      }
+      h += '<button class="'+cls+'" data-act="opt" data-v="'+k+'"><span class="lt">'+L+'</span><span class="tx">'+esc(o)+'</span>'+mark+'</button>';
+    });
+    h += '</div>';
+    if (!revealed && it.type==="single") h += '<div style="text-align:center;margin-top:14px"><button style="color:var(--sub);font-size:13px" data-act="peek">不会，直接看答案</button></div>';
+    if (!revealed && it.type==="multi") h += '<div style="text-align:center;margin-top:14px"><button style="color:var(--sub);font-size:13px" data-act="peek">不会，直接看答案</button></div>';
+  } else if (it.type === "fill") {
+    h += fillUI(it, revealed);
+  } else {
+    if (!revealed) h += '<div style="margin-top:18px"><button class="bottom-primary" style="width:100%;padding:14px;border-radius:14px;background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff;font-weight:700" data-act="peek">查看参考答案</button></div>';
+    else h += '<div style="color:var(--sub);font-size:12.5px;margin-top:12px">主观题：先自己作答，再对照参考答案，按点自评。</div>';
+  }
+  if (revealed) h += panel(it, obj);
+  h += '</main>';
+
+  var pAct, pLabel, pDisabled = false;
+  if (it.type==="fill" && !revealed) { pAct="fill-submit"; pLabel="提交答案"; }
+  else if (it.type==="multi" && !revealed) { pAct="multi-submit"; pLabel="提交答案"; }
+  else { pAct="next"; pLabel=(Q.i===n-1?"完成":"下一题"); pDisabled = obj && !revealed; }
+  h += '<div class="bottom">'
+    + '<button data-act="prev"'+(Q.i===0?" disabled":"")+'>上一题</button>'
+    + '<button class="primary wide" data-act="'+pAct+'"'+(pDisabled?" disabled":"")+'>'+pLabel+'</button>'
+    + '<button data-act="sheet">答题卡</button></div>';
+  render(h);
+}
+function fmtQ(it){
+  var q = esc(it.q||"");
+  if (it.type==="fill") q = q.replace(/_{3,}/g, '<span class="blank"></span>');
+  else if (isObjective(it)) q = q.replace(/([\u4e00-\u9fa5A-Za-z0-9])（\s*）(。)?/g, function(_, pre, dot){
+    return '<span class="nowrap">' + pre + '（　）' + (dot || "") + '</span>';
+  });
+  return q;
+}
+function blankCount(it){
+  var m = (it.q.match(/_{3,}/g)||[]).length;
+  if (!m) m = (it.q.match(/（\s*）/g)||[]).length;
+  return m || 1;
+}
+function fillParts(it){
+  var n = blankCount(it);
+  var ans = (it.answer || "").trim();
+  if (n === 1) return [ans];
+  var parts = ans.split(/[、；;]/).map(function(x){ return x.trim(); }).filter(function(x){ return x; });
+  return parts.length === n ? parts : [ans];
+}
+function normAns(s){
+  return String(s||"").toLowerCase().replace(/\s+/g,"")
+    .replace(/（/g,"(").replace(/）/g,")").replace(/，/g,",").replace(/：/g,":")
+    .replace(/。$/,"").replace(/\.$/,"");
+}
+function matchAns(user, part, extra){
+  var u = normAns(user);
+  if (!u) return false;
+  var cands = [part].concat(extra||[]);
+  for (var i=0;i<cands.length;i++){
+    var p = normAns(cands[i]);
+    if (!p) continue;
+    if (u === p) return true;
+    if (/^\d+$/.test(p)) {
+      if (u.indexOf(p) === 0 && !/^\d/.test(u.slice(p.length))) return true;
+      continue;
+    }
+    var prim = normAns(String(cands[i]).split(/[（(，,\/：:]/)[0]);
+    if (prim && u === prim) return true;
+    if (p.length >= 2 && u.indexOf(p) >= 0 && u.length <= p.length + 8) return true;
+    if (u.length >= 2 && p.indexOf(u) >= 0) return true;
+  }
+  return false;
+}
+function fillUI(it, revealed){
+  var parts = fillParts(it);
+  var st = Q.fill;
+  if (!st || !st.vals || st.vals.length !== parts.length) st = Q.fill = { vals: parts.map(function(){ return ""; }), oks: null };
+  var h = '<div class="fills">';
+  parts.forEach(function(p, i){
+    var cls = "fillrow" + (st.oks ? (st.oks[i] ? " ok" : " bad") : "");
+    h += '<div class="'+cls+'">'
+      + '<span class="blank-no">第 '+(i+1)+' 空</span>'
+      + '<input class="fillin" data-i="'+i+'" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="'+esc(st.vals[i]||"")+'" '+(revealed?"disabled":"")+' placeholder="在这里输入答案">'
+      + (st.oks ? '<span class="mark">'+(st.oks[i]?"✓":"✗")+'</span>' : "")
+      + '</div>';
+  });
+  h += '</div>';
+  if (!revealed) h += '<div style="color:var(--sub);font-size:12.5px;margin-top:10px">填好后点下方「提交答案」，系统自动判对错（支持同义答案）</div>';
+  else h += '<div style="margin-top:10px"><button style="color:var(--brand);font-size:13px" data-act="retry">重做这题</button></div>';
+  return h;
+}
+function submitFill(){
+  var it = current(), parts = fillParts(it);
+  var inputs = document.querySelectorAll(".fillin");
+  var vals = [], oks = [];
+  for (var i=0;i<inputs.length;i++) vals.push(inputs[i].value.trim());
+  for (var j=0;j<parts.length;j++){
+    var extra = (j===0 && it.accept) ? it.accept : [];
+    oks.push(matchAns(vals[j]||"", parts[j], extra));
+  }
+  Q.fill = { vals: vals, oks: oks };
+  var allOk = oks.length>0 && oks.every(function(x){ return x; });
+  S.res[it.id] = allOk?1:0;
+  Q.revealed = true;
+  save(); quiz();
+  toast(allOk ? "填对了 👍" : "没全对，看下参考答案");
+}
+function panel(it, obj){
+  var ok = S.res[it.id]===1;
+  var h = '<div class="panel">';
+  if (obj) {
+    h += '<h3>'+(ok?"回答正确":"回答错误")+'</h3>';
+    h += '<div class="ans'+(ok?"":" bad")+'">正确答案：'+esc(it.answer.split("").join("、"))+'</div>';
+    if (it.type==="multi") h += '<div style="font-size:12.5px;color:var(--sub);margin-top:6px">多选题需全部选对才计分，漏选、多选均算错。</div>';
+  } else if (it.type==="fill") {
+    h += '<h3>'+(ok?"回答正确":"参考答案")+'</h3><div class="ans'+(ok?"":" bad")+'">'+esc(it.answer)+'</div>';
+    if (it.accept && it.accept.length) h += '<div style="font-size:12.5px;color:var(--sub);margin-top:6px">同义答案也接受：'+esc(it.accept.join(" / "))+'</div>';
+  } else {
+    h += '<h3>参考答案</h3><div class="ans text">'+esc(it.answer)+'</div>';
+    if (S.res[it.id]!==undefined) h += '<div style="font-size:12.5px;color:var(--sub);margin-top:6px">本题自评：'+(ok?"会":"不会 / 答错")+'</div>';
+  }
+  if (it.expl) h += '<h3 style="margin-top:12px">解析</h3><div class="expl">'+esc(it.expl)+'</div>';
+  if (S.res[it.id]===undefined) {
+    h += '<div class="self"><button class="ok" data-act="mark" data-v="1">答对了</button>'
+       + '<button class="no" data-act="mark" data-v="0">不会 / 答错</button></div>';
+  }
+  h += '</div>';
+  return h;
+}
+function mark(v){
+  var it = current();
+  S.res[it.id] = v?1:0;
+  Q.revealed = true;
+  save(); quiz();
+  if (v) toast("已记入：会");
+}
+function pick(k){
+  var it = current();
+  if (it.type!=="single" || S.res[it.id]!==undefined) return;
+  Q.picked = k;
+  S.pick[it.id] = k;
+  S.res[it.id] = (letters(it.options.length)[k]===it.answer)?1:0;
+  Q.revealed = true;
+  save(); quiz();
+}
+function toggleOpt(k){
+  var it = current();
+  if (it.type!=="multi" || S.res[it.id]!==undefined) return;
+  Q.sel = Q.sel || [];
+  var p = Q.sel.indexOf(k);
+  if (p>=0) Q.sel.splice(p,1); else Q.sel.push(k);
+  quiz();
+}
+function submitMulti(){
+  var it = current();
+  if (it.type!=="multi" || S.res[it.id]!==undefined) return;
+  var sel = (Q.sel||[]).slice().sort();
+  if (!sel.length) { toast("请先选择答案"); return; }
+  var mine = sel.map(function(k){ return letters(it.options.length)[k]; }).join("");
+  S.pick[it.id] = sel.slice();
+  S.res[it.id] = (mine === it.answer.split("").sort().join(""))?1:0;
+  Q.revealed = true;
+  save(); quiz();
+  toast(S.res[it.id]?"回答正确 👍":"答错了，看看解析");
+}
+function next(){
+  if (!Q) return;
+  if (Q.i >= Q.ids.length-1) { finish(); return; }
+  Q.i++; Q.revealed=false; Q.picked=null; Q.sel=[]; Q.fill=null;
+  S.last = {ids:Q.ids, i:Q.i, title:Q.title, mode:Q.mode}; save();
+  quiz(); window.scrollTo(0,0);
+}
+function prev(){
+  if (!Q || Q.i===0) return;
+  Q.i--; Q.revealed = S.res[Q.ids[Q.i]]!==undefined; Q.picked=null; Q.sel=[]; Q.fill=null;
+  S.last = {ids:Q.ids, i:Q.i, title:Q.title, mode:Q.mode}; save();
+  quiz(); window.scrollTo(0,0);
+}
+function finish(){
+  var n = Q.ids.length, right=0, wrong=0, blank=0;
+  Q.ids.forEach(function(id){ var v=S.res[id]; if(v===1) right++; else if(v===0) wrong++; else blank++; });
+  var rate = n? Math.round(right/(right+wrong||1)*100) : 0;
+  var used = Date.now() - Q.t0;
+  var h = '<div class="hd"><div class="hd-row"><div><h1>练习完成</h1><p>'+esc(Q.title||"")+'</p></div></div></div>';
+  h += '<main class="res" style="max-width:720px;margin:0 auto">'
+    + '<div class="ring" style="--p:'+(rate*3.6)+'deg"><b>'+rate+'%</b><span>正确率</span></div>'
+    + '<div class="res-grid"><div><b>'+right+'</b><span>答对</span></div><div><b>'+wrong+'</b><span>答错</span></div><div><b>'+blank+'</b><span>未做</span></div></div>'
+    + '<div style="color:var(--sub);font-size:13px">用时 '+mins(used)+' · 共 '+n+' 题</div>'
+    + '<div class="res-acts">';
+  var w = wrongIds();
+  if (w.length) h += '<button class="primary" data-act="redo-wrong">重做错题（'+w.length+'）</button>';
+  h += '<button data-act="again">再刷一遍</button><button data-act="home">返回首页</button></div></main>';
+  render(h);
+  window.scrollTo(0,0);
+}
+
+/* ---------- 答题卡 ---------- */
+function sheet(){
+  if (!Q) return;
+  var done=0, right=0;
+  Q.ids.forEach(function(id){ if(S.res[id]!==undefined){ done++; if(S.res[id]===1) right++; } });
+  var h = '<div class="mask" data-act="close"></div><div class="sheet">'
+    + '<div class="sheet-hd">答题卡<span>已答 '+done+' / '+Q.ids.length+' · 答对 '+right+'</span></div><div class="grid">';
+  Q.ids.forEach(function(id,k){
+    var v=S.res[id], cls="gi";
+    if (v===1) cls+=" right"; else if (v===0) cls+=" wrong";
+    if (k===Q.i) cls+=" cur";
+    h += '<button class="'+cls+'" data-act="jump" data-v="'+k+'">'+(k+1)+'</button>';
+  });
+  h += '</div><div class="legend"><span><i style="background:var(--okbg);border:1px solid var(--okline)"></i>答对</span>'
+    + '<span><i style="background:var(--badbg);border:1px solid var(--badline)"></i>答错</span>'
+    + '<span><i style="background:var(--bg);border:1px solid var(--line)"></i>未做</span></div>'
+    + '<button style="width:100%;padding:13px;border-radius:13px;background:var(--bg);font-weight:700" data-act="finish">结束练习，看结果</button></div>';
+  var d=document.createElement("div"); d.id="sheetwrap"; d.innerHTML=h;
+  document.body.appendChild(d);
+}
+function closeSheet(){ var d=$("#sheetwrap"); if(d) d.remove(); }
+
+/* ---------- 列表 ---------- */
+function listView(ids, title, emptyMsg){
+  var h = '<div class="q-hd"><button class="back" data-act="home">‹</button><div class="q-prog"><b>'+esc(title)+'</b></div><span style="width:34px"></span></div>';
+  h += '<main class="wrap">';
+  if (!ids.length) { h += '<div class="empty">'+emptyMsg+'</div>'; }
+  ids.forEach(function(id,k){
+    var it=IDX[id], v=S.res[id];
+    h += '<button class="li" data-act="single" data-v="'+k+'">'
+      + '<span class="no">'+(k+1)+'</span><span class="txt">'+esc(it.q)+'</span>'
+      + '<span class="'+(v===1?"rt":(v===0?"rw":""))+'">'+(v===1?"对":(v===0?"错":"—"))+'</span></button>';
+  });
+  h += '<div style="margin-top:14px"><button class="act" style="width:100%;align-items:center;text-align:center" data-act="start-list">从头练习这一组（'+ids.length+' 题）</button></div>';
+  h += '</main>';
+  Q = {ids:ids, i:0, title:title, mode:"list", revealed:false, picked:null, sel:[], t0:Date.now()};
+  render(h);
+  window.scrollTo(0,0);
+}
+
+/* ---------- 渲染 ---------- */
+function render(html){ $("#app").innerHTML = html; }
+
+/* ---------- 事件 ---------- */
+document.addEventListener("click", function(e){
+  var el = e.target.closest("[data-act]");
+  if (!el) return;
+  var act = el.getAttribute("data-act"), v = el.getAttribute("data-v"), it;
+  switch(act){
+    case "theme":
+      S.theme = (S.theme==="dark") ? "light" : "dark"; save(); applyTheme(); home(); break;
+    case "home":
+      closeSheet(); S.last = Q ? {ids:Q.ids,i:Q.i,title:Q.title,mode:Q.mode} : S.last; save(); home(); break;
+    case "unit":
+      start(unitIds(+v), U[+v].title, "unit", 0); break;
+    case "type":
+      start(typeIds(v), "专项 · "+TYPE_NAME[v], "type", 0); break;
+    case "start-all":
+      start(ITEMS.map(function(x){ return x.id; }), "全部 "+TOTAL+" 题", "all", 0); break;
+    case "start-random":
+      var ids = ITEMS.map(function(x){ return x.id; });
+      for (var i=ids.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=ids[i]; ids[i]=ids[j]; ids[j]=t; }
+      start(ids.slice(0,50), "随机 50 题", "random", 0); break;
+    case "start-wrong":
+      listView(wrongIds(), "错题本", "还没有错题，继续保持 👍"); break;
+    case "fav-list":
+      listView(favIds(), "收藏夹", "还没有收藏的题，练习时点右上角 ☆ 收藏"); break;
+    case "resume":
+      if (S.last && S.last.ids) start(S.last.ids, S.last.title||"继续练习", S.last.mode||"resume", S.last.i||0);
+      break;
+    case "reset":
+      if (confirm("确定清空所有答题记录、错题和收藏吗？")) { S = {res:{},fav:{},pick:{},theme:S.theme,last:null}; save(); toast("已清空"); home(); }
+      break;
+    case "opt":
+      if (current().type==="multi") toggleOpt(+v); else pick(+v);
+      break;
+    case "multi-submit": submitMulti(); break;
+    case "peek":
+      Q.revealed = true; quiz(); break;
+    case "mark": mark(+v); break;
+    case "fill-submit": submitFill(); break;
+    case "retry":
+      if (Q) { it = current(); delete S.res[it.id]; delete S.pick[it.id]; Q.revealed = false; Q.fill = null; save(); quiz(); }
+      break;
+    case "next": next(); break;
+    case "prev": prev(); break;
+    case "sheet": sheet(); break;
+    case "close": closeSheet(); break;
+    case "jump":
+      Q.i = +v; Q.revealed = S.res[Q.ids[Q.i]]!==undefined; Q.picked=null; Q.sel=[]; Q.fill=null; closeSheet(); quiz(); window.scrollTo(0,0); break;
+    case "finish": closeSheet(); finish(); break;
+    case "again":
+      if (Q && Q.ids) { Q.ids.forEach(function(id){ delete S.res[id]; delete S.pick[id]; }); save(); start(Q.ids, Q.title, Q.mode, 0); }
+      break;
+    case "redo-wrong":
+      var w = wrongIds(); if (!w.length) { toast("没有错题"); break; }
+      w.forEach(function(id){ delete S.res[id]; delete S.pick[id]; }); save();
+      start(w, "错题重做", "wrong", 0); break;
+    case "single":
+      if (Q && Q.ids) { Q.i = +v; Q.revealed = S.res[Q.ids[Q.i]]!==undefined; Q.picked=null; Q.sel=[]; Q.fill=null; quiz(); window.scrollTo(0,0); }
+      break;
+    case "start-list":
+      if (Q && Q.ids && Q.ids.length) start(Q.ids, Q.title, Q.mode, 0);
+      break;
+    case "fav":
+      if (!Q) break;
+      it = current();
+      if (S.fav[it.id]) delete S.fav[it.id]; else S.fav[it.id] = 1;
+      save(); quiz(); break;
+  }
+});
+
+/* 键盘：1-4 / A-D 选项，Enter 下一步 */
+document.addEventListener("keydown", function(e){
+  if (!Q || e.target.tagName==="INPUT" || e.metaKey || e.ctrlKey || e.altKey) return;
+  var k = e.key.toUpperCase();
+  var idx = "1234".indexOf(k);
+  if (idx<0) idx = "ABCD".indexOf(k);
+  if (idx>=0 && current().options && idx<current().options.length) {
+    e.preventDefault();
+    if (current().type==="multi") toggleOpt(idx); else pick(idx);
+    return;
+  }
+  if (e.key==="Enter" && S.res[current().id]!==undefined) { e.preventDefault(); next(); }
+});
+
+function bootRoute(){
+  var h = (location.hash||"").replace("#","");
+  if (/^u\d+$/.test(h)) { var i = parseInt(h.slice(1),10)-1; if (U[i]) { start(unitIds(i), U[i].title, "unit", 0); return; } }
+  var tm = h.match(/^type-(single|multi|fill|short|case)$/);
+  if (tm) { start(typeIds(tm[1]), "专项 · "+TYPE_NAME[tm[1]], "type", 0); return; }
+  if (h === "all") { start(ITEMS.map(function(x){ return x.id; }), "全部 "+TOTAL+" 题", "all", 0); return; }
+  if (h === "wrong") { listView(wrongIds(), "错题本", "还没有错题"); return; }
+  home();
+}
+applyTheme();
+bootRoute();
+})();
+</script>
+</body>
+</html>
